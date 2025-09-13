@@ -1,0 +1,355 @@
+---
+description: Component development and refactoring rules for QuizYG
+globs: ["**/*.tsx", "**/*.jsx"]
+alwaysApply: true
+---
+
+# QuizYG Component Standards
+
+## 🎯 **Magic Values Detection & Replacement**
+
+### **Detect and Replace ALL Magic Values:**
+- [ ] **Hardcoded Strings**: Any quoted strings that aren't JSX content
+- [ ] **Magic Numbers**: Numeric values (timeouts, sizes, dimensions, counts)
+- [ ] **CSS Classes**: Hardcoded className strings
+- [ ] **Colors**: Hardcoded color values (#hex, rgb, rgba)
+- [ ] **Sizes**: Hardcoded pixel values, percentages, rem/em values
+- [ ] **Test IDs**: Hardcoded data-testid values
+- [ ] **Error Messages**: Hardcoded error/success/warning text
+- [ ] **Configuration**: Hardcoded config values
+
+### **Constants Pattern (MANDATORY):**
+```typescript
+// component.constants.ts
+export const COMPONENT_CONSTANTS = {
+  VARIANTS: {
+    primary: 'primary',
+    secondary: 'secondary',
+    danger: 'danger',
+  } as const,
+  
+  SIZES: {
+    small: 'small',
+    medium: 'medium',
+    large: 'large',
+  } as const,
+  
+  MESSAGES: {
+    loading: 'Loading...',
+    error: 'Something went wrong',
+    success: 'Action completed successfully',
+  } as const,
+  
+  DIMENSIONS: {
+    borderRadius: '8px',
+    padding: {
+      small: '8px',
+      medium: '16px',
+      large: '24px',
+    },
+  } as const,
+} as const;
+
+// Export types
+export type ComponentVariant = keyof typeof COMPONENT_CONSTANTS.VARIANTS;
+export type ComponentSize = keyof typeof COMPONENT_CONSTANTS.SIZES;
+```
+
+## 📝 **Documentation Rules**
+
+### **JSDoc Requirements (Only When Needed):**
+- [ ] **Complex Components**: Document components with non-obvious behavior
+- [ ] **Props Documentation**: Document complex or non-obvious props
+- [ ] **Business Logic**: Document domain-specific functionality
+- [ ] **Usage Examples**: Add @example for complex usage patterns
+
+### **NO Documentation For:**
+- [ ] **Obvious Functions**: Simple, self-explanatory functions
+- [ ] **Inline Comments**: Remove comments that restate the code
+- [ ] **Basic Props**: Don't document obvious props like `children`, `className`
+
+### **JSDoc Pattern:**
+```typescript
+/**
+ * Modal component for displaying overlay content with backdrop dismissal
+ * 
+ * @param isOpen - Controls modal visibility state
+ * @param onClose - Callback fired when modal should close (backdrop click, escape key)
+ * @param size - Modal size variant affecting width and padding
+ * 
+ * @example
+ * ```tsx
+ * <Modal isOpen={showModal} onClose={() => setShowModal(false)} size="large">
+ *   <ModalContent />
+ * </Modal>
+ * ```
+ */
+export const Modal = ({ isOpen, onClose, size = 'medium', children }: ModalProps) => {
+```
+
+## 🔧 **Function Organization**
+
+### **Function Quality Rules:**
+- [ ] **Max 20-30 Lines**: Keep functions short and focused
+- [ ] **Single Responsibility**: Each function does one thing well
+- [ ] **Pure Functions**: Prefer functions without side effects
+- [ ] **Descriptive Names**: Names clearly describe purpose
+- [ ] **Max 3-4 Parameters**: Use objects for more parameters
+
+### **Extract to Utils When:**
+- [ ] **Used Multiple Places**: Function used in 2+ components
+- [ ] **Complex Logic**: Business logic or data transformation
+- [ ] **Validation**: Input validation or data checking
+- [ ] **Formatting**: Data formatting or display logic
+- [ ] **API Calls**: HTTP requests or data fetching
+
+### **Function Extraction Pattern:**
+```typescript
+// ❌ BAD: Complex logic in component
+export const UserCard = ({ user }: Props) => {
+  const displayName = user.firstName && user.lastName 
+    ? `${user.firstName} ${user.lastName}`
+    : user.email?.split('@')[0] || 'Unknown User';
+    
+  const isActive = user.lastLogin && 
+    new Date(user.lastLogin).getTime() > Date.now() - (30 * 24 * 60 * 60 * 1000);
+
+  // ... rest of component
+};
+
+// ✅ GOOD: Extracted to utils
+import { formatUserDisplayName, isUserActive } from '@/utils/user.utils';
+
+export const UserCard = ({ user }: Props) => {
+  const displayName = formatUserDisplayName(user);
+  const isActive = isUserActive(user);
+  
+  // ... rest of component
+};
+```
+
+## 🔍 **Duplicate Code Detection**
+
+### **Find Duplicates:**
+- [ ] **Component Patterns**: Similar component structures
+- [ ] **Event Handlers**: Repeated event handling logic
+- [ ] **Validation Logic**: Similar validation patterns
+- [ ] **State Management**: Repeated state logic patterns
+- [ ] **Styling Patterns**: Similar CSS/SCSS patterns
+- [ ] **API Patterns**: Similar data fetching logic
+
+### **Eliminate Duplicates:**
+- [ ] **Custom Hooks**: Extract repeated React logic
+- [ ] **Utility Functions**: Extract shared business logic
+- [ ] **Shared Components**: Create reusable UI components
+- [ ] **SCSS Mixins**: Extract repeated styling patterns
+- [ ] **Constants**: Centralize repeated values
+
+### **Duplication Resolution:**
+```typescript
+// ❌ BAD: Duplicated validation in multiple components
+const validateEmail = (email: string) => {
+  return email.includes('@') && email.includes('.');
+};
+
+const validateRequired = (value: string) => {
+  return value.trim().length > 0;
+};
+
+// ✅ GOOD: Shared validation utilities
+import { validateEmail, validateRequired } from '@/utils/validation.utils';
+
+// ✅ GOOD: Custom hook for repeated logic
+const useFormValidation = (initialValues: FormData) => {
+  const [errors, setErrors] = useState<ValidationErrors>({});
+  
+  const validate = useCallback((data: FormData) => {
+    const newErrors: ValidationErrors = {};
+    
+    if (!validateRequired(data.name)) {
+      newErrors.name = 'Name is required';
+    }
+    
+    if (!validateEmail(data.email)) {
+      newErrors.email = 'Valid email is required';
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  }, []);
+  
+  return { errors, validate };
+};
+```
+
+## 📁 **Shared Component Organization**
+
+### **Identify Shared Components:**
+- [ ] **Multi-Use**: Components used in 2+ different features
+- [ ] **Generic UI**: Basic UI elements (buttons, inputs, cards)
+- [ ] **Layout Elements**: Headers, sidebars, containers
+- [ ] **Form Elements**: Form inputs, validation displays
+- [ ] **Utility Components**: Loading states, error boundaries
+
+### **Shared Structure:**
+```
+app/components/shared/
+├── ui/
+│   ├── Button/
+│   │   ├── Button.tsx
+│   │   ├── Button.module.scss
+│   │   ├── button.constants.ts
+│   │   └── index.ts
+│   ├── Input/
+│   └── index.ts
+├── layout/
+│   ├── Header/
+│   ├── Sidebar/
+│   └── index.ts
+├── forms/
+│   ├── FormField/
+│   ├── ValidationMessage/
+│   └── index.ts
+└── index.ts
+```
+
+### **Component Categories:**
+- [ ] **UI Components**: Basic, reusable UI primitives
+- [ ] **Layout Components**: Page structure and navigation
+- [ ] **Form Components**: Form-related functionality
+- [ ] **Feature Components**: Business-specific components
+- [ ] **Utility Components**: Error boundaries, loading states
+
+## 🎨 **Import/Export Standards**
+
+### **Import Organization:**
+```typescript
+// ✅ CORRECT: Grouped imports
+// External libraries
+import { useState, useCallback, useMemo } from 'react';
+import { clsx } from 'clsx';
+
+// Internal shared
+import { Button, Input } from '@/components/shared/ui';
+import { validateEmail } from '@/utils/validation.utils';
+
+// Local/relative
+import { COMPONENT_CONSTANTS } from './component.constants';
+import type { ComponentProps } from './types';
+import styles from './Component.module.scss';
+```
+
+### **Export Standards:**
+```typescript
+// index.ts - Barrel exports
+export { Component } from './Component';
+export type { ComponentProps } from './Component';
+export { COMPONENT_CONSTANTS } from './component.constants';
+export type { ComponentVariant, ComponentSize } from './component.constants';
+```
+
+## 🧪 **Component Quality Checks**
+
+### **TypeScript Standards:**
+- [ ] **Proper Typing**: All props, state, and functions typed
+- [ ] **No Any Types**: Use specific types, avoid `any`
+- [ ] **Interface Usage**: Use interfaces for object shapes
+- [ ] **Generic Types**: Use generics for reusable components
+- [ ] **Type Exports**: Export types for external usage
+
+### **React Standards:**
+- [ ] **Props Interface**: Clear, properly typed props
+- [ ] **Component Size**: Keep components focused and small
+- [ ] **State Management**: Use local state vs props appropriately
+- [ ] **Event Handlers**: Consistent handler naming and typing
+- [ ] **Accessibility**: ARIA labels, semantic HTML
+- [ ] **Performance**: Memoization where appropriate
+
+### **SCSS Standards:**
+- [ ] **CSS Modules**: Use CSS modules for component styles
+- [ ] **BEM Naming**: Use consistent BEM methodology
+- [ ] **Variable Usage**: Use SCSS variables, not hardcoded values
+- [ ] **No Inline Styles**: Avoid style props in components
+- [ ] **Responsive Design**: Include proper breakpoints
+
+## 🚀 **Component Refactoring Process**
+
+### **Step-by-Step Refactoring:**
+
+1. **Analyze Component**
+   - [ ] Identify all magic values
+   - [ ] Find repeated patterns
+   - [ ] Check function complexity
+   - [ ] Review documentation needs
+
+2. **Extract Constants**
+   - [ ] Create component.constants.ts
+   - [ ] Move all hardcoded values
+   - [ ] Use proper typing with `as const`
+   - [ ] Import and use constants
+
+3. **Organize Functions**
+   - [ ] Break down large functions
+   - [ ] Extract reusable logic to utils
+   - [ ] Create custom hooks if needed
+   - [ ] Ensure proper typing
+
+4. **Fix Duplicates**
+   - [ ] Search for similar patterns
+   - [ ] Extract shared logic
+   - [ ] Create reusable components
+   - [ ] Update imports across files
+
+5. **Organize Imports**
+   - [ ] Group by category
+   - [ ] Remove unused imports
+   - [ ] Use barrel exports
+   - [ ] Consistent import paths
+
+6. **Add Documentation**
+   - [ ] JSDoc for complex components
+   - [ ] Remove obvious comments
+   - [ ] Document business logic
+   - [ ] Add usage examples
+
+7. **Quality Check**
+   - [ ] TypeScript compilation
+   - [ ] Linting passes
+   - [ ] Tests still pass
+   - [ ] No console errors
+
+## 📋 **Component Checklist**
+
+### **Before Marking Complete:**
+- [ ] **No Magic Values**: All hardcoded values moved to constants
+- [ ] **Functions < 30 Lines**: All functions are short and focused
+- [ ] **No Duplicates**: No repeated code patterns
+- [ ] **Proper Imports**: Clean, organized import statements
+- [ ] **TypeScript Clean**: No `any` types, proper interfaces
+- [ ] **Documentation**: JSDoc where needed, no obvious comments
+- [ ] **SCSS Clean**: CSS modules, variables, BEM naming
+- [ ] **Tests Pass**: All existing functionality works
+- [ ] **Linting Clean**: No ESLint errors or warnings
+- [ ] **Accessibility**: Proper ARIA and semantic HTML
+
+## 🎯 **Quick Reference**
+
+### **Magic Value Detection Regex Patterns:**
+- Hardcoded strings: `"[^"]*"` or `'[^']*'` (excluding JSX)
+- Magic numbers: `\b\d+\b` (excluding 0, 1, -1)
+- Hex colors: `#[0-9a-fA-F]{3,6}`
+- Pixel values: `\d+px`
+- Percentages: `\d+%`
+
+### **Common Extraction Targets:**
+- Button text, labels, placeholders
+- Error/success messages
+- Validation rules and patterns
+- API endpoints and paths
+- CSS class names
+- Animation durations
+- Size/dimension values
+- Color values
+- Configuration settings
+
+This guide ensures every component follows consistent patterns and maintains high code quality standards.

@@ -1,0 +1,445 @@
+---
+description: preperation for CR check list - when prepering for cr
+alwaysApply: false
+---
+# File Refactoring Checklist
+
+## Purpose
+This checklist ensures consistent, maintainable, and high-quality code across all files. It should be applied to every file when:
+- Writing new files
+- Preparing files for code review (CR)
+- Refactoring existing code
+- Before merging pull requests
+
+## Universal File Checks
+
+### 1. Comments & Documentation
+- [ ] **Remove inline comments** (`// comment`) - keep only JSDoc (`/** */`)
+- [ ] **Convert existing comments** to JSDoc format where appropriate
+- [ ] **Add JSDoc comments** for all exported functions, interfaces, and constants
+- [ ] **Document function parameters** with `@param {type} name - description`
+- [ ] **Document return values** with `@returns {type} description`
+- [ ] **Add file-level JSDoc** describing the file's purpose
+
+### 2. Magic Values & Constants
+- [ ] **Identify magic strings** (hardcoded text like `'primary'`, `'Custom'`, `'Next'`)
+- [ ] **Identify magic numbers** (hardcoded numbers like `0`, `1`, `100`, `350`)
+- [ ] **Replace with named constants** and move to appropriate constants file
+- [ ] **Use `as const`** for constant objects to ensure type safety
+- [ ] **Group related constants** into logical objects
+
+### 3. Inline CSS & Styles
+- [ ] **Find inline styles** (`style={{ ... }}`, hardcoded CSS values)
+- [ ] **Extract to constants** with descriptive names
+- [ ] **Remove hardcoded colors** (`#ffffff`, `#000000`)
+- [ ] **Remove hardcoded dimensions** (`350px`, `100%`)
+- [ ] **Replace with CSS variables** or constants where appropriate
+
+### 4. Function Extraction
+- [ ] **Identify complex logic** (>5 lines, multiple conditions)
+- [ ] **Find repeated patterns** (similar code blocks)
+- [ ] **Extract business logic** to utility functions
+- [ ] **Create pure functions** where possible (no side effects)
+- [ ] **Move to appropriate utils file** based on functionality
+
+### 5. Code Duplication
+- [ ] **Find repeated code blocks** (copy-pasted sections)
+- [ ] **Identify similar patterns** (same structure, different values)
+- [ ] **Extract to utility functions** or generic components
+- [ ] **Use configuration objects** for similar operations
+- [ ] **Create reusable patterns** instead of duplicating
+
+### 6. Import/Export Organization
+- [ ] **Sort imports alphabetically** within groups
+- [ ] **Group imports logically** (React, third-party, local)
+- [ ] **Remove unused imports**
+- [ ] **Use named imports** instead of default where appropriate
+- [ ] **Add proper type imports** (`import type`)
+
+### 7. TypeScript & Types
+- [ ] **Add explicit types** where TypeScript can't infer
+- [ ] **Use proper interfaces** for complex objects
+- [ ] **Avoid `any` type** - use specific types
+- [ ] **Use readonly** for immutable data
+- [ ] **Add proper return types** for functions
+
+### 8. Error Handling
+- [ ] **Check for proper error handling** (try-catch, null checks)
+- [ ] **Use constants for error messages**
+- [ ] **Avoid silent failures**
+- [ ] **Add appropriate logging** where needed
+
+## Component-Specific Checks
+
+### React Components (.tsx)
+- [ ] **Extract custom hooks** for complex state logic
+- [ ] **Use `useCallback`** for event handlers
+- [ ] **Use `useMemo`** for expensive calculations
+- [ ] **Proper dependency arrays** in hooks
+- [ ] **Extract JSX to utility functions** if complex
+- [ ] **Use constants for className strings**
+- [ ] **Proper prop types and interfaces**
+
+### Context Files
+- [ ] **Extract business logic** to utils (major priority)
+- [ ] **Keep only React state management** in context
+- [ ] **Move CRUD operations** to dedicated utils
+- [ ] **Extract validation logic** to utils
+- [ ] **Use proper TypeScript interfaces** for context shape
+
+### Hook Files (.ts)
+- [ ] **Keep hooks focused** on single responsibility
+- [ ] **Extract complex logic** to utils
+- [ ] **Proper return value types**
+- [ ] **Use proper dependency arrays**
+- [ ] **Extract constants** used within hooks
+
+## Utils File Checks
+
+### Utility Functions (.utils.ts)
+- [ ] **Pure functions** (no side effects when possible)
+- [ ] **Single responsibility** per function
+- [ ] **Proper parameter validation**
+- [ ] **Consistent naming conventions**
+- [ ] **Export only what's needed**
+- [ ] **Group related functions** in same file
+- [ ] **Proper JSDoc documentation**
+
+## Constants File Checks
+
+### Constants (.constants.ts)
+- [ ] **Use `as const`** for type safety
+- [ ] **Group related constants** in objects
+- [ ] **Descriptive constant names**
+- [ ] **JSDoc comments** for each constant group
+- [ ] **Export only what's needed**
+- [ ] **Avoid circular dependencies**
+
+## File Organization Checks
+
+### Directory Structure
+- [ ] **Components** → `/components/`
+- [ ] **Utilities** → `/utils/`
+- [ ] **Constants** → `/constants/`
+- [ ] **Types** → `/types/`
+- [ ] **Hooks** → `/hooks/`
+- [ ] **Related files grouped** together
+
+### Naming Conventions
+- [ ] **PascalCase** for components (`MyComponent.tsx`)
+- [ ] **camelCase** for functions and variables
+- [ ] **UPPER_CASE** for constants
+- [ ] **kebab-case** for file names (`my-component.utils.ts`)
+- [ ] **Descriptive names** that explain purpose
+
+## Quality Checks
+
+### Linting & Formatting
+- [ ] **No linting errors**
+- [ ] **Consistent formatting**
+- [ ] **No unused variables**
+- [ ] **No console.log statements** (use proper logging)
+- [ ] **Proper semicolon usage**
+
+### Performance
+- [ ] **Avoid unnecessary re-renders**
+- [ ] **Proper memoization** where needed
+- [ ] **Efficient data structures**
+- [ ] **Avoid memory leaks**
+
+### Maintainability
+- [ ] **Code is self-documenting**
+- [ ] **Easy to understand logic flow**
+- [ ] **Proper separation of concerns**
+- [ ] **Testable functions**
+- [ ] **No deep nesting** (>3 levels)
+
+## Priority Order for Refactoring
+
+1. **🔥 High Priority** - Fix linting errors, remove magic values
+2. **⚡ Medium Priority** - Extract utility functions, remove duplicates
+3. **📝 Low Priority** - Improve documentation, optimize performance
+
+## When to Apply This Checklist
+
+### Always Apply When:
+- Writing new files
+- Preparing files for code review
+- User asks to "prep file for CR"
+- Before creating pull requests
+- Refactoring existing code
+- Fixing bugs that involve code quality
+
+### Code Review Process
+1. **Before CR**: Author applies this checklist
+2. **During CR**: Reviewer checks against this list
+3. **After CR**: Ensure all items are addressed before merge
+
+## Examples of Common Issues
+
+### Magic Values
+```typescript
+// ❌ Bad
+if (status === 'active') { ... }
+const width = 350;
+
+// ✅ Good
+const STATUS = { ACTIVE: 'active' } as const;
+const SIDEBAR_WIDTH = 350;
+if (status === STATUS.ACTIVE) { ... }
+```
+
+### Inline Comments
+```typescript
+// ❌ Bad
+// This function calculates the total
+function calculateTotal() { ... }
+
+// ✅ Good
+/**
+ * Calculates the total amount including taxes
+ * @param {number} subtotal - The subtotal amount
+ * @param {number} taxRate - The tax rate (0.1 for 10%)
+ * @returns {number} The total amount
+ */
+function calculateTotal(subtotal: number, taxRate: number): number { ... }
+```
+
+### Function Extraction
+```typescript
+// ❌ Bad - Complex logic in component
+const handleSubmit = () => {
+  if (!name || name.length < 2) return;
+  if (!email || !email.includes('@')) return;
+  if (!phone || phone.length < 10) return;
+  // ... more validation logic
+};
+
+// ✅ Good - Extracted to utils
+const handleSubmit = () => {
+  if (!validateUserInput(name, email, phone)) return;
+  // ... rest of logic
+};
+```
+
+This checklist ensures consistent code quality and maintainability across the entire codebase.# File Refactoring Checklist
+
+## Purpose
+This checklist ensures consistent, maintainable, and high-quality code across all files. It should be applied to every file when:
+- Writing new files
+- Preparing files for code review (CR)
+- Refactoring existing code
+- Before merging pull requests
+
+## Universal File Checks
+
+### 1. Comments & Documentation
+- [ ] **Remove inline comments** (`// comment`) - keep only JSDoc (`/** */`)
+- [ ] **Convert existing comments** to JSDoc format where appropriate
+- [ ] **Add JSDoc comments** for all exported functions, interfaces, and constants
+- [ ] **Document function parameters** with `@param {type} name - description`
+- [ ] **Document return values** with `@returns {type} description`
+- [ ] **Add file-level JSDoc** describing the file's purpose
+
+### 2. Magic Values & Constants
+- [ ] **Identify magic strings** (hardcoded text like `'primary'`, `'Custom'`, `'Next'`)
+- [ ] **Identify magic numbers** (hardcoded numbers like `0`, `1`, `100`, `350`)
+- [ ] **Replace with named constants** and move to appropriate constants file
+- [ ] **Use `as const`** for constant objects to ensure type safety
+- [ ] **Group related constants** into logical objects
+
+### 3. Inline CSS & Styles
+- [ ] **Find inline styles** (`style={{ ... }}`, hardcoded CSS values)
+- [ ] **Extract to constants** with descriptive names
+- [ ] **Remove hardcoded colors** (`#ffffff`, `#000000`)
+- [ ] **Remove hardcoded dimensions** (`350px`, `100%`)
+- [ ] **Replace with CSS variables** or constants where appropriate
+
+### 4. Function Extraction
+- [ ] **Identify complex logic** (>5 lines, multiple conditions)
+- [ ] **Find repeated patterns** (similar code blocks)
+- [ ] **Extract business logic** to utility functions
+- [ ] **Create pure functions** where possible (no side effects)
+- [ ] **Move to appropriate utils file** based on functionality
+
+### 5. Code Duplication
+- [ ] **Find repeated code blocks** (copy-pasted sections)
+- [ ] **Identify similar patterns** (same structure, different values)
+- [ ] **Extract to utility functions** or generic components
+- [ ] **Use configuration objects** for similar operations
+- [ ] **Create reusable patterns** instead of duplicating
+
+### 6. Import/Export Organization
+- [ ] **Sort imports alphabetically** within groups
+- [ ] **Group imports logically** (React, third-party, local)
+- [ ] **Remove unused imports**
+- [ ] **Use named imports** instead of default where appropriate
+- [ ] **Add proper type imports** (`import type`)
+
+### 7. TypeScript & Types
+- [ ] **Add explicit types** where TypeScript can't infer
+- [ ] **Use proper interfaces** for complex objects
+- [ ] **Avoid `any` type** - use specific types
+- [ ] **Use readonly** for immutable data
+- [ ] **Add proper return types** for functions
+
+### 8. Error Handling
+- [ ] **Check for proper error handling** (try-catch, null checks)
+- [ ] **Use constants for error messages**
+- [ ] **Avoid silent failures**
+- [ ] **Add appropriate logging** where needed
+
+## Component-Specific Checks
+
+### React Components (.tsx)
+- [ ] **Extract custom hooks** for complex state logic
+- [ ] **Use `useCallback`** for event handlers
+- [ ] **Use `useMemo`** for expensive calculations
+- [ ] **Proper dependency arrays** in hooks
+- [ ] **Extract JSX to utility functions** if complex
+- [ ] **Use constants for className strings**
+- [ ] **Proper prop types and interfaces**
+
+### Context Files
+- [ ] **Extract business logic** to utils (major priority)
+- [ ] **Keep only React state management** in context
+- [ ] **Move CRUD operations** to dedicated utils
+- [ ] **Extract validation logic** to utils
+- [ ] **Use proper TypeScript interfaces** for context shape
+
+### Hook Files (.ts)
+- [ ] **Keep hooks focused** on single responsibility
+- [ ] **Extract complex logic** to utils
+- [ ] **Proper return value types**
+- [ ] **Use proper dependency arrays**
+- [ ] **Extract constants** used within hooks
+
+## Utils File Checks
+
+### Utility Functions (.utils.ts)
+- [ ] **Pure functions** (no side effects when possible)
+- [ ] **Single responsibility** per function
+- [ ] **Proper parameter validation**
+- [ ] **Consistent naming conventions**
+- [ ] **Export only what's needed**
+- [ ] **Group related functions** in same file
+- [ ] **Proper JSDoc documentation**
+
+## Constants File Checks
+
+### Constants (.constants.ts)
+- [ ] **Use `as const`** for type safety
+- [ ] **Group related constants** in objects
+- [ ] **Descriptive constant names**
+- [ ] **JSDoc comments** for each constant group
+- [ ] **Export only what's needed**
+- [ ] **Avoid circular dependencies**
+
+## File Organization Checks
+
+### Directory Structure
+- [ ] **Components** → `/components/`
+- [ ] **Utilities** → `/utils/`
+- [ ] **Constants** → `/constants/`
+- [ ] **Types** → `/types/`
+- [ ] **Hooks** → `/hooks/`
+- [ ] **Related files grouped** together
+
+### Naming Conventions
+- [ ] **PascalCase** for components (`MyComponent.tsx`)
+- [ ] **camelCase** for functions and variables
+- [ ] **UPPER_CASE** for constants
+- [ ] **kebab-case** for file names (`my-component.utils.ts`)
+- [ ] **Descriptive names** that explain purpose
+
+## Quality Checks
+
+### Linting & Formatting
+- [ ] **No linting errors**
+- [ ] **Consistent formatting**
+- [ ] **No unused variables**
+- [ ] **No console.log statements** (use proper logging)
+- [ ] **Proper semicolon usage**
+
+### Performance
+- [ ] **Avoid unnecessary re-renders**
+- [ ] **Proper memoization** where needed
+- [ ] **Efficient data structures**
+- [ ] **Avoid memory leaks**
+
+### Maintainability
+- [ ] **Code is self-documenting**
+- [ ] **Easy to understand logic flow**
+- [ ] **Proper separation of concerns**
+- [ ] **Testable functions**
+- [ ] **No deep nesting** (>3 levels)
+
+## Priority Order for Refactoring
+
+1. **🔥 High Priority** - Fix linting errors, remove magic values
+2. **⚡ Medium Priority** - Extract utility functions, remove duplicates
+3. **📝 Low Priority** - Improve documentation, optimize performance
+
+## When to Apply This Checklist
+
+### Always Apply When:
+- Writing new files
+- Preparing files for code review
+- User asks to "prep file for CR"
+- Before creating pull requests
+- Refactoring existing code
+- Fixing bugs that involve code quality
+
+### Code Review Process
+1. **Before CR**: Author applies this checklist
+2. **During CR**: Reviewer checks against this list
+3. **After CR**: Ensure all items are addressed before merge
+
+## Examples of Common Issues
+
+### Magic Values
+```typescript
+// ❌ Bad
+if (status === 'active') { ... }
+const width = 350;
+
+// ✅ Good
+const STATUS = { ACTIVE: 'active' } as const;
+const SIDEBAR_WIDTH = 350;
+if (status === STATUS.ACTIVE) { ... }
+```
+
+### Inline Comments
+```typescript
+// ❌ Bad
+// This function calculates the total
+function calculateTotal() { ... }
+
+// ✅ Good
+/**
+ * Calculates the total amount including taxes
+ * @param {number} subtotal - The subtotal amount
+ * @param {number} taxRate - The tax rate (0.1 for 10%)
+ * @returns {number} The total amount
+ */
+function calculateTotal(subtotal: number, taxRate: number): number { ... }
+```
+
+### Function Extraction
+```typescript
+// ❌ Bad - Complex logic in component
+const handleSubmit = () => {
+  if (!name || name.length < 2) return;
+  if (!email || !email.includes('@')) return;
+  if (!phone || phone.length < 10) return;
+  // ... more validation logic
+};
+
+// ✅ Good - Extracted to utils
+const handleSubmit = () => {
+  if (!validateUserInput(name, email, phone)) return;
+  // ... rest of logic
+};
+```
+
+This checklist ensures consistent code quality and maintainability across the entire codebase.

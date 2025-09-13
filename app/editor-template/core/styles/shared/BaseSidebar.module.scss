@@ -1,0 +1,226 @@
+/**
+ * Shared sidebar styles for all editor sidebars
+ * Used by both main template sidebar and style sidebar
+ */
+
+:root {
+    --sidebar-width: 300px;
+    --sidebar-collapsed-width: 60px;
+    --sidebar-background: #ffffff;
+    --sidebar-border-color: #e1e5e9;
+    --sidebar-padding: 24px;
+    --sidebar-collapsed-padding: 8px;
+    --sidebar-height: 100vh;
+    --sidebar-transition: width 0.3s ease, padding 0.3s ease;
+}
+
+/* Main sidebar container */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--sidebar-background);
+    border-right: 1px solid var(--sidebar-border-color);
+    padding: 0;
+    overflow-y: auto;
+    height: var(--sidebar-height);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    transition: var(--sidebar-transition);
+}
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+.sidebar.expanded {
+    width: var(--sidebar-width);
+}
+
+/* Style sidebar specific - left border instead of right */
+.styleSidebar {
+    border-left: 1px solid var(--sidebar-border-color);
+    border-right: none;
+}
+
+/* Toggle wrapper */
+.sidebarToggleWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--sidebar-border-color);
+    background: transparent;
+}
+
+/* Add container button in sidebar header */
+.addContainerButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.addContainerButton :global(.Polaris-Button) {
+    min-width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    border-radius: 6px !important;
+}
+
+/* Sidebar content container */
+.sidebarContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Tab navigation */
+.tabNavigation {
+    display: flex;
+    border-bottom: 1px solid var(--sidebar-border-color);
+    background: transparent;
+}
+
+.tabButton {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6c757d;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.tabButton:hover {
+    background: transparent;
+    color: #495057;
+}
+
+.tabButtonActive {
+    color: #007bff;
+    border-bottom-color: #007bff;
+    background: #ffffff;
+}
+
+/* Tab content area */
+.tabContent {
+    flex: 1;
+    padding: var(--sidebar-padding);
+    overflow-y: auto;
+}
+
+/* Tab content area without padding - for direct content display */
+.tabContentNoPadding {
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Content styling CSS custom properties for consistent theming */
+:root {
+    /* Text colors */
+    --content-heading-color: #212529;
+    --content-text-color: #495057;
+    --content-muted-color: #868e96;
+    --content-accent-color: #007acc;
+    --content-info-color: #6c757d;
+
+    /* Typography */
+    --content-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --content-font-size-base: 14px;
+    --content-font-size-sm: 12px;
+    --content-font-size-lg: 16px;
+    --content-font-weight-normal: 400;
+    --content-font-weight-medium: 500;
+    --content-font-weight-bold: 600;
+    --content-line-height-base: 1.5;
+    --content-line-height-tight: 1.25;
+
+    /* Spacing */
+    --content-spacing-xs: 4px;
+    --content-spacing-sm: 8px;
+    --content-spacing-md: 12px;
+    --content-spacing-lg: 16px;
+    --content-spacing-xl: 20px;
+
+    /* Colors and backgrounds */
+    --content-background-base: #ffffff;
+    --content-background-subtle: #f8f9fa;
+    --content-border-color: #dee2e6;
+    --content-border-radius: 4px;
+}
+
+/* Shared 50/50 split property layout for both sidebars */
+.propertyRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--content-spacing-md);
+}
+
+.propertyLabel {
+    color: var(--content-text-color);
+    font-family: var(--content-font-family);
+    font-size: var(--content-font-size-base);
+    font-weight: var(--content-font-weight-medium);
+    line-height: var(--content-line-height-base);
+    flex: 0 0 50%;
+    min-width: 0;
+    text-align: left;
+}
+
+/* Ensure input controls take the remaining 50% */
+.propertyRow> :global(.Polaris-Select),
+.propertyRow> :global(.Polaris-TextField),
+.propertyRow> :global(.Polaris-Switch),
+.propertyRow> :global(.Polaris-Button) {
+    flex: 1 1 50%;
+    min-width: 0;
+}
+
+/* Ensure inner select elements also expand */
+.propertyRow :global(.Polaris-Select__Input),
+.propertyRow :global(.Polaris-TextField__Input) {
+    width: 100%;
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-top: 1px solid var(--sidebar-border-color);
+    }
+
+    .styleSidebar {
+        border-left: none;
+        border-top: 1px solid var(--sidebar-border-color);
+    }
+
+    /* Stack property rows vertically on mobile */
+    .propertyRow {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--content-spacing-xs);
+    }
+
+    .propertyLabel {
+        flex: none;
+        text-align: left;
+    }
+
+    /* Ensure input controls stretch to full width on mobile */
+    .propertyRow> :global(.Polaris-Select),
+    .propertyRow> :global(.Polaris-TextField),
+    .propertyRow> :global(.Polaris-Switch),
+    .propertyRow> :global(.Polaris-Button) {
+        flex: 1 1 100%;
+        min-width: 0;
+        width: 100%;
+    }
+}

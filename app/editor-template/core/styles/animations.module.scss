@@ -1,0 +1,272 @@
+// Animation constants
+$animation-duration-fast: 0.15s;
+$animation-duration-normal: 0.3s;
+$animation-duration-slow: 0.5s;
+$animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+$animation-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+// Field interaction animations
+@keyframes fieldFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fieldFadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes fieldSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fieldSlideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+}
+
+@keyframes fieldScaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fieldScaleOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+@keyframes progressPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.02);
+        opacity: 0.9;
+    }
+}
+
+@keyframes fieldHighlight {
+    0% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.1);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    }
+}
+
+@keyframes validationSuccess {
+    0% {
+        border-color: #10b981;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+
+    100% {
+        border-color: #10b981;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+@keyframes validationError {
+    0% {
+        border-color: #ef4444;
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    75% {
+        transform: translateX(4px);
+    }
+
+    100% {
+        border-color: #ef4444;
+        transform: translateX(0);
+    }
+}
+
+// Animation classes
+.fieldEnter {
+    animation: fieldFadeIn $animation-duration-normal $animation-easing;
+}
+
+.fieldExit {
+    animation: fieldFadeOut $animation-duration-normal $animation-easing;
+}
+
+.fieldSlideEnter {
+    animation: fieldSlideIn $animation-duration-normal $animation-easing;
+}
+
+.fieldSlideExit {
+    animation: fieldSlideOut $animation-duration-normal $animation-easing;
+}
+
+.fieldScaleEnter {
+    animation: fieldScaleIn $animation-duration-normal $animation-bounce;
+}
+
+.fieldScaleExit {
+    animation: fieldScaleOut $animation-duration-normal $animation-easing;
+}
+
+.fieldHover {
+    transition: all $animation-duration-fast $animation-easing;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+}
+
+.fieldFocus {
+    transition: all $animation-duration-fast $animation-easing;
+
+    &:focus-within {
+        transform: scale(1.01);
+        animation: fieldHighlight 1s $animation-easing;
+    }
+}
+
+.fieldActive {
+    transition: all $animation-duration-fast $animation-easing;
+
+    &.active {
+        transform: scale(1.02);
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+    }
+}
+
+.progressAnimated {
+    animation: progressPulse 2s infinite;
+}
+
+.validationSuccess {
+    animation: validationSuccess 0.6s $animation-easing;
+}
+
+.validationError {
+    animation: validationError 0.4s $animation-easing;
+}
+
+// Screen transition animations
+.screenTransition {
+    transition: all $animation-duration-normal $animation-easing;
+}
+
+.screenEnterLeft {
+    animation: fieldSlideIn $animation-duration-normal $animation-easing;
+}
+
+.screenEnterRight {
+    animation: fieldSlideOut $animation-duration-normal $animation-easing reverse;
+}
+
+.screenExitLeft {
+    animation: fieldSlideOut $animation-duration-normal $animation-easing;
+}
+
+.screenExitRight {
+    animation: fieldSlideIn $animation-duration-normal $animation-easing reverse;
+}
+
+// Container animations
+.containerPulse {
+    &:hover {
+        animation: progressPulse 1s $animation-easing infinite;
+    }
+}
+
+.containerBounce {
+    &:active {
+        animation: fieldScaleIn $animation-duration-fast $animation-bounce;
+    }
+}
+
+// Utility classes
+.animateNone {
+    animation: none !important;
+    transition: none !important;
+}
+
+.animateFast {
+    animation-duration: $animation-duration-fast !important;
+    transition-duration: $animation-duration-fast !important;
+}
+
+.animateNormal {
+    animation-duration: $animation-duration-normal !important;
+    transition-duration: $animation-duration-normal !important;
+}
+
+.animateSlow {
+    animation-duration: $animation-duration-slow !important;
+    transition-duration: $animation-duration-slow !important;
+}
+
+// Responsive animations
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

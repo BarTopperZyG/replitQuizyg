@@ -1,0 +1,416 @@
+/**
+ * Test constants for dashboard tests
+ * Centralized location for all test constants used across dashboard test files
+ */
+
+import {
+  BannerTone,
+  ButtonVariant,
+  FileUploadErrorType,
+  HtmlElement,
+  MimeType,
+  TestId,
+} from '../types/test.types';
+
+// JSON Content Constants
+export const JSON_CONTENT_VALID = '{"test": "data"}';
+export const JSON_CONTENT_INVALID = 'invalid json content';
+export const JSON_CONTENT_EMPTY_OBJECT = '{}';
+export const JSON_CONTENT_ARRAY = '[1, 2, 3, "test"]';
+export const JSON_CONTENT_SPECIAL_CHARS = '{"emoji": "🎉", "unicode": "café"}';
+export const JSON_CONTENT_NESTED = '{"user": {"settings": {"theme": "dark"}}}';
+export const JSON_CONTENT_COMPLEX = '{"name": "test", "value": 123}';
+export const JSON_CONTENT_SIMPLE_STRING = '"simple string"';
+export const JSON_CONTENT_WITH_NULLS = '{"null": null, "true": true, "false": false}';
+export const JSON_CONTENT_LARGE_DATA = JSON.stringify({ data: 'x'.repeat(1000) });
+export const JSON_CONTENT_SECOND_FILE = '{"second": "file"}';
+export const JSON_CONTENT_TEST1_DATA = '{"test1": "data"}';
+export const JSON_CONTENT_TEST2_DATA = '{"test2": "data"}';
+
+// File Name Constants
+export const FILE_NAME_TEST_JSON = 'test.json';
+export const FILE_NAME_EMPTY_JSON = 'empty.json';
+export const FILE_NAME_INVALID_JSON = 'invalid.json';
+export const FILE_NAME_LARGE_JSON = 'large.json';
+export const FILE_NAME_SPECIAL_FILENAME = 'special.json';
+export const FILE_NAME_NESTED_JSON = 'nested.json';
+export const FILE_NAME_ARRAY_JSON = 'array.json';
+export const FILE_NAME_SECOND_JSON = 'second.json';
+export const FILE_NAME_TEST1_JSON = 'test1.json';
+export const FILE_NAME_TEST2_JSON = 'test2.json';
+export const FILE_NAME_EXACT_JSON = 'exact.json';
+export const FILE_NAME_SPECIAL_FILENAME_1 = 'test-file_name (1).json';
+export const FILE_NAME_MIXED_CASE = 'test.JSON';
+export const FILE_NAME_TEXT_FILE = 'test.txt';
+export const FILE_NAME_SPECIAL_JSON = 'special.json';
+
+// Attribute Constants
+export const ATTRIBUTE_DATA_VARIANT = 'data-variant';
+export const ATTRIBUTE_DATA_TONE = 'data-tone';
+export const ATTRIBUTE_DATA_LOADING = 'data-loading';
+export const ATTRIBUTE_ARIA_LABEL = 'aria-label';
+export const ATTRIBUTE_TYPE = 'type';
+export const ATTRIBUTE_ACCEPT = 'accept';
+
+// Value Constants
+export const VALUE_FILE = 'file';
+export const VALUE_TRUE = 'true';
+export const VALUE_FALSE = 'false';
+
+// Text Content Constants
+export const TEXT_UPLOAD_JSON_FILE = '📄 Upload JSON File';
+export const TEXT_CHOOSE_FILE = 'Choose File';
+export const TEXT_UPLOADING = 'Uploading...';
+export const TEXT_JSON_FILE_DASHBOARD = 'Dashboard';
+export const TEXT_UPLOAD_AND_PREVIEW = 'Upload and preview JSON files';
+export const TEXT_FILE_UPLOADED_SUCCESS = 'File Uploaded Successfully';
+export const TEXT_UPLOAD_ERROR = 'Upload Error';
+export const TEXT_CLEAR = 'Clear';
+export const TEXT_JSON = 'JSON';
+export const TEXT_JSON_CONTENT = 'JSON Content:';
+export const TEXT_MOCK_UPLOAD_SUCCESS = 'Mock Upload Success';
+export const TEXT_MOCK_UPLOAD_ERROR = 'Mock Upload Error';
+export const TEXT_CLEAR_FILE = 'Clear File';
+export const TEXT_DISMISS = 'Dismiss';
+export const TEXT_INVALID_JSON_FORMAT = 'Invalid JSON format';
+export const TEXT_FAILED_TO_READ_FILE = 'Failed to read file';
+export const TEXT_MOCK_UPLOAD_ERROR_MSG = 'Mock upload error';
+export const TEXT_PLAIN_TEXT = 'plain text';
+export const TEXT_TEST_CONTENT = 'test content';
+export const TEXT_SUCCESS = 'success';
+export const TEXT_INPUT = 'input';
+export const TEXT_PREVIEW = 'preview';
+export const TEXT_STRING = 'string';
+export const TEXT_FUNCTION = 'function';
+
+// CSS Class Constants
+export const CSS_CLASS_CUSTOM_UPLOADER = 'custom-uploader-class';
+export const CSS_CLASS_CUSTOM = 'custom-class';
+export const CSS_CLASS_CUSTOM_DASHBOARD = 'custom-dashboard-class';
+export const CSS_CLASS_FILE_UPLOAD_AREA_DROP_ZONE = 'file-upload-area__drop-zone';
+export const CSS_CLASS_FILE_UPLOAD_AREA_DROP_ZONE_LOADING = 'file-upload-area__drop-zone--loading';
+export const CSS_CLASS_JSON_PREVIEW = 'json-preview';
+export const CSS_CLASS_JSON_PREVIEW_CODE = 'json-preview__code';
+export const CSS_CLASS_DASHBOARD_LAYOUT = 'dashboard__layout';
+export const CSS_CLASS_CUSTOM_CLASS = 'custom-class';
+export const CSS_CLASS_CUSTOM_UPLOADER_CLASS = 'custom-uploader-class';
+export const CSS_CLASS_CUSTOM_DASHBOARD_CLASS = 'custom-dashboard-class';
+
+// File Size Constants
+export const FILE_SIZE_SMALL = 500;
+export const FILE_SIZE_MEDIUM = 1024;
+export const FILE_SIZE_LARGE = 1536;
+export const FILE_SIZE_VERY_LARGE = 10000;
+
+// File Size Display Constants
+export const FILE_SIZE_DISPLAY_ZERO_B = '0 B';
+export const FILE_SIZE_DISPLAY_SMALL_B = '500 B';
+export const FILE_SIZE_DISPLAY_MEDIUM_B = '1023 B';
+export const FILE_SIZE_DISPLAY_ONE_KB = '1.0 KB';
+export const FILE_SIZE_DISPLAY_MEDIUM_KB = '1.5 KB';
+export const FILE_SIZE_DISPLAY_LARGE_KB = '9.8 KB';
+export const FILE_SIZE_DISPLAY_ONE_MB = '1.0 MB';
+export const FILE_SIZE_DISPLAY_MEDIUM_MB = '1.5 MB';
+export const FILE_SIZE_DISPLAY_LARGE_MB = '1024.0 MB';
+
+// File Size Numeric Constants
+export const FILE_SIZE_BYTES_1023 = 1023;
+export const FILE_SIZE_BYTES_1048576 = 1048576;
+export const FILE_SIZE_BYTES_1572864 = 1572864;
+export const FILE_SIZE_BYTES_1073741824 = 1073741824;
+
+// Date Constants
+export const DATE_FIXED_TIMESTAMP = 1640995200000; // January 1, 2022
+export const DATE_MODIFIED_DATE = 'Jan 1, 2022';
+export const DATE_MODIFIED_PREFIX = 'Modified: ';
+
+// Pattern Constants
+export const PATTERN_NAME_TEST_REGEX = /"name": "test"/;
+export const PATTERN_EMOJI_REGEX = /"emoji": "🎉"/;
+export const PATTERN_INDENTED_NAME = '  "name": "test"';
+
+// Additional String Constants
+export const ADDITIONAL_STRING_EMPTY = '';
+export const ADDITIONAL_STRING_INVALID_JSON_OBJECT = '{name: "test"}';
+export const ADDITIONAL_STRING_QUOTED_TEST = '"test"';
+export const ADDITIONAL_STRING_EMPTY_STRING = '';
+
+// Mock Component Text Constants
+export const MOCK_TEXT_FILE_UPLOADER_COMPONENT = 'FileUploader Component';
+export const MOCK_TEXT_CLEAR_FILE = 'Clear File';
+export const MOCK_TEXT_DISMISS = 'Dismiss';
+
+// CSS Class Constants for Mocks
+export const MOCK_CSS_CLASS_POLARIS_BANNER = 'polaris-banner';
+export const MOCK_CSS_CLASS_POLARIS_LAYOUT = 'polaris-layout';
+export const MOCK_CSS_CLASS_POLARIS_LAYOUT_SECTION = 'polaris-layout-section';
+export const MOCK_CSS_CLASS_POLARIS_PAGE = 'polaris-page';
+export const MOCK_CSS_CLASS_POLARIS_PAGE_TITLE = 'polaris-page-title';
+export const MOCK_CSS_CLASS_POLARIS_PAGE_SUBTITLE = 'polaris-page-subtitle';
+
+// Test Data Generation Constants
+export const TEST_DATA_FILL_CHAR = 'a';
+export const TEST_DATA_REPEAT_CHAR = 'x';
+export const TEST_DATA_REPEAT_COUNT_SMALL = 100;
+export const TEST_DATA_REPEAT_COUNT_LARGE = 1000;
+
+// Empty String Constant
+export const EMPTY_STRING = '';
+
+// Re-export enum values as constants for backward compatibility
+export const TEST_ID_UPLOAD_BUTTON = TestId.UPLOAD_BUTTON;
+export const TEST_ID_CARD = TestId.CARD;
+export const TEST_ID_TEXT = TestId.TEXT;
+export const TEST_ID_BADGE = TestId.BADGE;
+export const TEST_ID_BUTTON = TestId.BUTTON;
+export const TEST_ID_BANNER = TestId.BANNER;
+export const TEST_ID_LAYOUT = TestId.LAYOUT;
+export const TEST_ID_LAYOUT_SECTION = TestId.LAYOUT_SECTION;
+export const TEST_ID_PAGE = TestId.PAGE;
+export const TEST_ID_FILE_UPLOADER = TestId.FILE_UPLOADER;
+export const TEST_ID_JSON_PREVIEW = TestId.JSON_PREVIEW;
+export const TEST_ID_JSON_PREVIEW_CONTAINER = TestId.JSON_PREVIEW_CONTAINER;
+export const TEST_ID_PREVIEW_FILENAME = TestId.PREVIEW_FILENAME;
+export const TEST_ID_MOCK_UPLOAD_SUCCESS = TestId.MOCK_UPLOAD_SUCCESS;
+export const TEST_ID_MOCK_UPLOAD_ERROR = TestId.MOCK_UPLOAD_ERROR;
+export const TEST_ID_MOCK_CLEAR = TestId.MOCK_CLEAR;
+export const TEST_ID_BANNER_DISMISS = TestId.BANNER_DISMISS;
+
+export const HTML_ELEMENT_SPAN = HtmlElement.SPAN;
+export const HTML_ELEMENT_H1 = HtmlElement.H1;
+export const HTML_ELEMENT_H3 = HtmlElement.H3;
+export const HTML_ELEMENT_P = HtmlElement.P;
+export const HTML_ELEMENT_PRE = HtmlElement.PRE;
+export const HTML_ELEMENT_BUTTON = HtmlElement.BUTTON;
+export const HTML_ELEMENT_DIV = HtmlElement.DIV;
+
+export const BANNER_TONE_SUCCESS = BannerTone.SUCCESS;
+export const BANNER_TONE_CRITICAL = BannerTone.CRITICAL;
+
+export const BUTTON_VARIANT_PRIMARY = ButtonVariant.PRIMARY;
+export const BUTTON_VARIANT_SECONDARY = ButtonVariant.SECONDARY;
+
+export const ERROR_TYPE_FILE_TOO_LARGE = FileUploadErrorType.FILE_TOO_LARGE;
+export const ERROR_TYPE_INVALID_JSON = FileUploadErrorType.INVALID_JSON;
+export const ERROR_TYPE_UPLOAD_FAILED = FileUploadErrorType.UPLOAD_FAILED;
+export const ERROR_TYPE_NO_FILE_SELECTED = FileUploadErrorType.NO_FILE_SELECTED;
+
+export const MIME_TYPE_JSON = MimeType.JSON;
+export const MIME_TYPE_TEXT_PLAIN = MimeType.TEXT_PLAIN;
+
+// Grouped constants for easier import in tests
+export const TEST_CONSTANTS = {
+  JSON_CONTENT: {
+    VALID: JSON_CONTENT_VALID,
+    INVALID: JSON_CONTENT_INVALID,
+    EMPTY_OBJECT: JSON_CONTENT_EMPTY_OBJECT,
+    ARRAY: JSON_CONTENT_ARRAY,
+    SPECIAL_CHARS: JSON_CONTENT_SPECIAL_CHARS,
+    NESTED: JSON_CONTENT_NESTED,
+    COMPLEX: JSON_CONTENT_COMPLEX,
+    SIMPLE_STRING: JSON_CONTENT_SIMPLE_STRING,
+    WITH_NULLS: JSON_CONTENT_WITH_NULLS,
+    LARGE_DATA: JSON_CONTENT_LARGE_DATA,
+    SECOND_FILE: JSON_CONTENT_SECOND_FILE,
+    TEST1_DATA: JSON_CONTENT_TEST1_DATA,
+    TEST2_DATA: JSON_CONTENT_TEST2_DATA,
+  },
+  FILE_NAMES: {
+    TEST_JSON: FILE_NAME_TEST_JSON,
+    EMPTY_JSON: FILE_NAME_EMPTY_JSON,
+    INVALID_JSON: FILE_NAME_INVALID_JSON,
+    LARGE_JSON: FILE_NAME_LARGE_JSON,
+    SPECIAL_FILENAME: FILE_NAME_SPECIAL_FILENAME,
+    NESTED_JSON: FILE_NAME_NESTED_JSON,
+    ARRAY_JSON: FILE_NAME_ARRAY_JSON,
+    SECOND_JSON: FILE_NAME_SECOND_JSON,
+    TEST1_JSON: FILE_NAME_TEST1_JSON,
+    TEST2_JSON: FILE_NAME_TEST2_JSON,
+    EXACT_JSON: FILE_NAME_EXACT_JSON,
+    SPECIAL_FILENAME_1: FILE_NAME_SPECIAL_FILENAME_1,
+    MIXED_CASE: FILE_NAME_MIXED_CASE,
+    TEXT_FILE: FILE_NAME_TEXT_FILE,
+    SPECIAL_JSON: FILE_NAME_SPECIAL_JSON,
+  },
+  MIME_TYPES: {
+    JSON: MIME_TYPE_JSON,
+    TEXT_PLAIN: MIME_TYPE_TEXT_PLAIN,
+  },
+  ATTRIBUTES: {
+    DATA_VARIANT: ATTRIBUTE_DATA_VARIANT,
+    DATA_TONE: ATTRIBUTE_DATA_TONE,
+    DATA_LOADING: ATTRIBUTE_DATA_LOADING,
+    ARIA_LABEL: ATTRIBUTE_ARIA_LABEL,
+    TYPE: ATTRIBUTE_TYPE,
+    ACCEPT: ATTRIBUTE_ACCEPT,
+  },
+  VALUES: {
+    FILE: VALUE_FILE,
+    TRUE: VALUE_TRUE,
+    FALSE: VALUE_FALSE,
+  },
+  TEXT_CONTENT: {
+    UPLOAD_JSON_FILE: TEXT_UPLOAD_JSON_FILE,
+    CHOOSE_FILE: TEXT_CHOOSE_FILE,
+    UPLOADING: TEXT_UPLOADING,
+    JSON_FILE_DASHBOARD: TEXT_JSON_FILE_DASHBOARD,
+    UPLOAD_AND_PREVIEW: TEXT_UPLOAD_AND_PREVIEW,
+    FILE_UPLOADED_SUCCESS: TEXT_FILE_UPLOADED_SUCCESS,
+    UPLOAD_ERROR: TEXT_UPLOAD_ERROR,
+    CLEAR: TEXT_CLEAR,
+    JSON: TEXT_JSON,
+    JSON_CONTENT: TEXT_JSON_CONTENT,
+    MOCK_UPLOAD_SUCCESS: TEXT_MOCK_UPLOAD_SUCCESS,
+    MOCK_UPLOAD_ERROR: TEXT_MOCK_UPLOAD_ERROR,
+    CLEAR_FILE: TEXT_CLEAR_FILE,
+    DISMISS: TEXT_DISMISS,
+    INVALID_JSON_FORMAT: TEXT_INVALID_JSON_FORMAT,
+    FAILED_TO_READ_FILE: TEXT_FAILED_TO_READ_FILE,
+    MOCK_UPLOAD_ERROR_MSG: TEXT_MOCK_UPLOAD_ERROR_MSG,
+    PLAIN_TEXT: TEXT_PLAIN_TEXT,
+    TEST_CONTENT: TEXT_TEST_CONTENT,
+    SUCCESS: TEXT_SUCCESS,
+    INPUT: TEXT_INPUT,
+    PREVIEW: TEXT_PREVIEW,
+    STRING: TEXT_STRING,
+    FUNCTION: TEXT_FUNCTION,
+    FILE_UPLOADER_COMPONENT: MOCK_TEXT_FILE_UPLOADER_COMPONENT,
+  },
+  MOCK_CONSTANTS: {
+    CSS_CLASSES: {
+      POLARIS_BANNER: MOCK_CSS_CLASS_POLARIS_BANNER,
+      POLARIS_LAYOUT: MOCK_CSS_CLASS_POLARIS_LAYOUT,
+      POLARIS_LAYOUT_SECTION: MOCK_CSS_CLASS_POLARIS_LAYOUT_SECTION,
+      POLARIS_PAGE: MOCK_CSS_CLASS_POLARIS_PAGE,
+      POLARIS_PAGE_TITLE: MOCK_CSS_CLASS_POLARIS_PAGE_TITLE,
+      POLARIS_PAGE_SUBTITLE: MOCK_CSS_CLASS_POLARIS_PAGE_SUBTITLE,
+    },
+    TEXT: {
+      FILE_UPLOADER_COMPONENT: MOCK_TEXT_FILE_UPLOADER_COMPONENT,
+      CLEAR_FILE: MOCK_TEXT_CLEAR_FILE,
+      DISMISS: MOCK_TEXT_DISMISS,
+    },
+  },
+  HTML_ELEMENTS: {
+    SPAN: HTML_ELEMENT_SPAN,
+    H1: HTML_ELEMENT_H1,
+    H3: HTML_ELEMENT_H3,
+    P: HTML_ELEMENT_P,
+    PRE: HTML_ELEMENT_PRE,
+    BUTTON: HTML_ELEMENT_BUTTON,
+    DIV: HTML_ELEMENT_DIV,
+  },
+  CSS_CLASSES: {
+    CUSTOM_UPLOADER: CSS_CLASS_CUSTOM_UPLOADER,
+    CUSTOM: CSS_CLASS_CUSTOM,
+    CUSTOM_DASHBOARD: CSS_CLASS_CUSTOM_DASHBOARD,
+    FILE_UPLOAD_AREA_DROP_ZONE: CSS_CLASS_FILE_UPLOAD_AREA_DROP_ZONE,
+    FILE_UPLOAD_AREA_DROP_ZONE_LOADING: CSS_CLASS_FILE_UPLOAD_AREA_DROP_ZONE_LOADING,
+    JSON_PREVIEW: CSS_CLASS_JSON_PREVIEW,
+    JSON_PREVIEW_CODE: CSS_CLASS_JSON_PREVIEW_CODE,
+    DASHBOARD_LAYOUT: CSS_CLASS_DASHBOARD_LAYOUT,
+    CUSTOM_CLASS: CSS_CLASS_CUSTOM_CLASS,
+    CUSTOM_UPLOADER_CLASS: CSS_CLASS_CUSTOM_UPLOADER_CLASS,
+    CUSTOM_DASHBOARD_CLASS: CSS_CLASS_CUSTOM_DASHBOARD_CLASS,
+  },
+  BANNER_TONES: {
+    SUCCESS: BANNER_TONE_SUCCESS,
+    CRITICAL: BANNER_TONE_CRITICAL,
+  },
+  FILE_SIZES: {
+    SMALL: FILE_SIZE_SMALL,
+    MEDIUM: FILE_SIZE_MEDIUM,
+    LARGE: FILE_SIZE_LARGE,
+    VERY_LARGE: FILE_SIZE_VERY_LARGE,
+  },
+  FILE_SIZE_DISPLAYS: {
+    ZERO_B: FILE_SIZE_DISPLAY_ZERO_B,
+    SMALL_B: FILE_SIZE_DISPLAY_SMALL_B,
+    MEDIUM_B: FILE_SIZE_DISPLAY_MEDIUM_B,
+    ONE_KB: FILE_SIZE_DISPLAY_ONE_KB,
+    MEDIUM_KB: FILE_SIZE_DISPLAY_MEDIUM_KB,
+    LARGE_KB: FILE_SIZE_DISPLAY_LARGE_KB,
+    ONE_MB: FILE_SIZE_DISPLAY_ONE_MB,
+    MEDIUM_MB: FILE_SIZE_DISPLAY_MEDIUM_MB,
+    LARGE_MB: FILE_SIZE_DISPLAY_LARGE_MB,
+  },
+  DATES: {
+    FIXED_TIMESTAMP: DATE_FIXED_TIMESTAMP,
+    MODIFIED_DATE: DATE_MODIFIED_DATE,
+    MODIFIED_PREFIX: DATE_MODIFIED_PREFIX,
+  },
+  PATTERNS: {
+    NAME_TEST_REGEX: PATTERN_NAME_TEST_REGEX,
+    EMOJI_REGEX: PATTERN_EMOJI_REGEX,
+    INDENTED_NAME: PATTERN_INDENTED_NAME,
+  },
+  ERROR_TYPES: {
+    FILE_TOO_LARGE: ERROR_TYPE_FILE_TOO_LARGE,
+    INVALID_JSON: ERROR_TYPE_INVALID_JSON,
+    UPLOAD_FAILED: ERROR_TYPE_UPLOAD_FAILED,
+    NO_FILE_SELECTED: ERROR_TYPE_NO_FILE_SELECTED,
+  },
+  ADDITIONAL_STRINGS: {
+    EMPTY: ADDITIONAL_STRING_EMPTY,
+    INVALID_JSON_OBJECT: ADDITIONAL_STRING_INVALID_JSON_OBJECT,
+    QUOTED_TEST: ADDITIONAL_STRING_QUOTED_TEST,
+    EMPTY_STRING: ADDITIONAL_STRING_EMPTY_STRING,
+  },
+  TEST_DATA_GENERATION: {
+    FILL_CHAR: TEST_DATA_FILL_CHAR,
+    REPEAT_CHAR: TEST_DATA_REPEAT_CHAR,
+    REPEAT_COUNT_SMALL: TEST_DATA_REPEAT_COUNT_SMALL,
+    REPEAT_COUNT_LARGE: TEST_DATA_REPEAT_COUNT_LARGE,
+  },
+  FILE_SIZE_DISPLAY: {
+    ZERO_B: FILE_SIZE_DISPLAY_ZERO_B,
+    SMALL_B: FILE_SIZE_DISPLAY_SMALL_B,
+    MEDIUM_B: FILE_SIZE_DISPLAY_MEDIUM_B,
+    ONE_KB: FILE_SIZE_DISPLAY_ONE_KB,
+    MEDIUM_KB: FILE_SIZE_DISPLAY_MEDIUM_KB,
+    LARGE_KB: FILE_SIZE_DISPLAY_LARGE_KB,
+    ONE_MB: FILE_SIZE_DISPLAY_ONE_MB,
+    MEDIUM_MB: FILE_SIZE_DISPLAY_MEDIUM_MB,
+    LARGE_MB: FILE_SIZE_DISPLAY_LARGE_MB,
+  },
+  FILE_SIZE_BYTES: {
+    BYTES_1023: FILE_SIZE_BYTES_1023,
+    BYTES_1048576: FILE_SIZE_BYTES_1048576,
+    BYTES_1572864: FILE_SIZE_BYTES_1572864,
+    BYTES_1073741824: FILE_SIZE_BYTES_1073741824,
+  },
+  UI_ELEMENTS: {
+    TEST_IDS: {
+      UPLOAD_BUTTON: TEST_ID_UPLOAD_BUTTON,
+      CARD: TEST_ID_CARD,
+      TEXT: TEST_ID_TEXT,
+      BADGE: TEST_ID_BADGE,
+      BUTTON: TEST_ID_BUTTON,
+      BANNER: TEST_ID_BANNER,
+      LAYOUT: TEST_ID_LAYOUT,
+      LAYOUT_SECTION: TEST_ID_LAYOUT_SECTION,
+      PAGE: TEST_ID_PAGE,
+      FILE_UPLOADER: TEST_ID_FILE_UPLOADER,
+      JSON_PREVIEW: TEST_ID_JSON_PREVIEW,
+      JSON_PREVIEW_CONTAINER: TEST_ID_JSON_PREVIEW_CONTAINER,
+      PREVIEW_FILENAME: TEST_ID_PREVIEW_FILENAME,
+      MOCK_UPLOAD_SUCCESS: TEST_ID_MOCK_UPLOAD_SUCCESS,
+      MOCK_UPLOAD_ERROR: TEST_ID_MOCK_UPLOAD_ERROR,
+      MOCK_CLEAR: TEST_ID_MOCK_CLEAR,
+      BANNER_DISMISS: TEST_ID_BANNER_DISMISS,
+    },
+    ATTRIBUTES: {
+      DATA_VARIANT: ATTRIBUTE_DATA_VARIANT,
+      DATA_TONE: ATTRIBUTE_DATA_TONE,
+      DATA_LOADING: ATTRIBUTE_DATA_LOADING,
+      ARIA_LABEL: ATTRIBUTE_ARIA_LABEL,
+      TYPE: ATTRIBUTE_TYPE,
+      ACCEPT: ATTRIBUTE_ACCEPT,
+    },
+    VALUES: {
+      FILE: VALUE_FILE,
+      TRUE: VALUE_TRUE,
+      FALSE: VALUE_FALSE,
+    },
+  },
+};

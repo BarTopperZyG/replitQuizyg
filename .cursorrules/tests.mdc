@@ -1,0 +1,1048 @@
+---
+description: create tests for the files in Quizyg: /workspace/zyg/services/quizyg
+alwaysApply: true
+---
+
+# Comprehensive Testing Standards for Utility Functions
+
+## 📁 **File Structure and Organization**
+
+### **Directory Structure**
+```
+tests/
+├── UT/                           # Unit Tests
+│   ├── utils/                    # Utility function tests
+│   │   ├── *.test.ts            # Individual utility test files
+│   │   └── {complex-util}/      # Complex utility subdirectories
+│   ├── fixtures/                # Mock data and test fixtures
+│   └── utils/                   # Testing utility helpers
+```
+
+### **Naming Conventions**
+- **Test Files**: `{utilityName}.test.ts` or `{utilityName}.test.tsx`
+- **Example**: `dateUtils.ts` → `dateUtils.test.ts`
+- **Complex Utilities**: May have subdirectories when needed
+- **Fixture Files**: `mock-{utilityName}.ts` in fixtures directory
+
+## 🏗️ **Mandatory Test File Structure**
+
+### **1. File Header Pattern (Required)**
+```typescript
+/**
+ * @jest-environment jsdom  // Only when DOM testing needed
+ */
+import { functionName1, functionName2 } from '@/utils/utilityName';
+import { describe, expect, it, test, beforeEach, afterEach } from '@jest/globals';
+import '@testing-library/jest-dom';  // Only when needed for DOM assertions
+import { MOCK_DATA, TEST_FIXTURES } from '../fixtures/mock-{utilityName}';
+```
+
+### **2. Main Structure Pattern (Mandatory)**
+```typescript
+describe('utilityName.utils', () => {
+  describe('functionName', () => {
+    describe('Sanity Tests', () => {
+      it('should handle basic functionality correctly', () => {
+        // Test implementation
+      });
+    });
+
+    describe('Error Handling', () => {
+      it('should handle invalid inputs appropriately', () => {
+        // Error test implementation  
+      });
+    });
+
+    describe('Edge Cases', () => {
+      it('should handle boundary conditions', () => {
+        // Edge case implementation
+      });
+    });
+  });
+});
+```
+
+## 📋 **BDD-Style Test Categories (Always Required)**
+
+### **1. Sanity Tests - Primary Functionality**
+- **Purpose**: Test happy path and primary functionality
+- **Must Cover**: Valid inputs, expected outputs, main use cases
+- **Example**:
+```typescript
+describe('Sanity Tests', () => {
+  it('should return correct currency sign for USD', () => {
+    const result = getCurrencySign(Currency.USD);
+    expect(result).toBe('$');
+  });
+
+  it('should format thousands with K suffix', () => {
+    const result = formatCurrency(125000);
+    expect(result).toEqual({
+      value: '125.0',
+      suffix: 'K', 
+      formatted: '$125.0K',
+    });
+  });
+});
+```
+
+### **2. Error Handling - Invalid Scenarios**
+- **Purpose**: Test invalid inputs and error scenarios
+- **Must Cover**: Invalid parameters, null/undefined, type mismatches, thrown errors
+- **Example**:
+```typescript
+describe('Error Handling', () => {
+  it('should return fallback for unknown currency', () => {
+    const result = getCurrencySign('UNKNOWN' as Currency);
+    expect(result).toBe('');
+  });
+
+  it('should throw descriptive error for invalid input', () => {
+    expect(() => processData('invalid')).toThrow('Expected number, got string');
+  });
+
+  it('should handle null and undefined gracefully', () => {
+    expect(processData(null)).toBe(defaultValue);
+    expect(processData(undefined)).toBe(defaultValue);
+  });
+});
+```
+
+### **3. Edge Cases - Boundary Conditions**
+- **Purpose**: Test boundary conditions and unusual inputs
+- **Must Cover**: Empty values, large/small numbers, special characters, exact thresholds
+- **Example**:
+```typescript
+describe('Edge Cases', () => {
+  it('should handle exactly 1000 as thousands threshold', () => {
+    const result = formatCurrency(1000);
+    expect(result.formatted).toBe('$1.0K');
+  });
+
+  it('should handle numbers just under threshold boundaries', () => {
+    const result = formatCurrency(999);
+    expect(result.formatted).toBe('$999');
+  });
+
+  it('should handle special characters and unicode', () => {
+    const name = 'Item & Name (2024) 🎉';
+    const result = processName(name);
+    expect(result).toBe(name);
+  });
+
+  it('should handle extremely large numbers', () => {
+    const result = formatCurrency(Number.MAX_SAFE_INTEGER);
+    expect(result).toBeDefined();
+  });
+});
+```
+
+## 🧪 **Advanced Testing Patterns**
+
+### **1. Parameterized Tests with `it.each()` (Use When Appropriate)**
+```typescript
+// Define test cases as fixtures
+const CURRENCY_TEST_CASES = [
+  { currency: Currency.USD, expected: '$' },
+  { currency: Currency.EUR, expected: '€' },
+  { currency: Currency.GBP, expected: '£' },
+];
+
+// Use in tests
+it.each(CURRENCY_TEST_CASES)(
+  'should return $expected for $currency',
+  ({ currency, expected }) => {
+    expect(getCurrencySign(currency)).toBe(expected);
+  }
+);
+```
+
+### **2. Async Function Testing (Required for Promises)**
+```typescript
+describe('asyncUtilityFunction', () => {
+  describe('Sanity Tests', () => {
+    it('should resolve with correct data', async () => {
+      const result = await fetchUserData('123');
+      expect(result).toEqual({
+        id: '123',
+        name: expect.any(String),
+      });
+    });
+  });
+
+  describe('Error Handling', () => {
+    it('should reject with descriptive error for invalid ID', async () => {
+      await expect(fetchUserData('')).rejects.toThrow('User ID cannot be empty');
+    });
+
+    it('should handle network errors gracefully', async () => {
+      mockFetch.mockRejectedValueOnce(new Error('Network error'));
+      await expect(fetchUserData('123')).rejects.toThrow('Network error');
+    });
+  });
+});
+```
+
+### **3. React Hook Testing (For Hook-based Utils)**
+```typescript
+import { renderHook } from '@testing-library/react';
+
+describe('useCustomHook', () => {
+  describe('Sanity Tests', () => {
+    it('should return initial state correctly', () => {
+      const { result } = renderHook(() => useCustomHook());
+      expect(result.current.value).toBe(initialValue);
+      expect(typeof result.current.setValue).toBe('function');
+    });
+  });
+
+  describe('State Updates', () => {
+    it('should update state when setValue is called', () => {
+      const { result } = renderHook(() => useCustomHook());
+      act(() => {
+        result.current.setValue('newValue');
+      });
+      expect(result.current.value).toBe('newValue');
+    });
+  });
+});
+```
+
+### **4. Complex Object Testing (Required for Objects)**
+```typescript
+it('should return complete formatted result object', () => {
+  const result = formatCurrency(125000);
+  
+  // Test complete object structure
+  expect(result).toEqual({
+    value: '125.0',
+    suffix: 'K', 
+    formatted: '$125.0K',
+  });
+  
+  // Test individual properties when logic is critical
+  expect(result.value).toBe('125.0');
+  expect(result.suffix).toBe('K');
+  expect(result.formatted).toBe('$125.0K');
+  
+  // Test object properties exist
+  expect(result).toHaveProperty('value');
+  expect(result).toHaveProperty('suffix');
+  expect(result).toHaveProperty('formatted');
+});
+```
+
+### **5. Mock Integration Testing (When Needed)**
+```typescript
+describe('functionWithSideEffects', () => {
+  const originalAlert = global.alert;
+  const originalFetch = global.fetch;
+
+  beforeEach(() => {
+    global.alert = jest.fn();
+    global.fetch = jest.fn();
+    jest.clearAllMocks();
+  });
+
+  afterEach(() => {
+    global.alert = originalAlert;
+    global.fetch = originalFetch;
+  });
+
+  it('should call external dependencies with correct parameters', () => {
+    showComingSoonAlert('Dashboard');
+    expect(global.alert).toHaveBeenCalledWith('Dashboard functionality coming soon!');
+    expect(global.alert).toHaveBeenCalledTimes(1);
+  });
+});
+```
+
+## 🗂️ **Test Data Management**
+
+### **1. Fixture Organization (Required for Complex Data)**
+```typescript
+// In fixtures/mock-{utilityName}.ts
+export const UTILITY_TEST_FIXTURES = {
+  sanityTests: [
+    {
+      description: 'should handle basic valid input',
+      input: validInput,
+      expected: expectedOutput,
+    }
+  ],
+  errorCases: [
+    {
+      description: 'should handle null input',
+      input: null,
+      expected: fallbackValue,
+    }
+  ],
+  edgeCases: [
+    {
+      description: 'should handle boundary condition',
+      input: boundaryInput,
+      expected: boundaryExpected,
+    }
+  ],
+};
+```
+
+### **2. Mock Helper Functions (Create When Reusable)**
+```typescript
+// Helper functions for creating test objects
+export const createMockField = (initialValue?: number): MockFormField => ({
+  value: initialValue,
+  onChange: jest.fn(),
+});
+
+export const createMockChangeEvent = (value: string): React.ChangeEvent<HTMLInputElement> =>
+  ({ target: { value } }) as React.ChangeEvent<HTMLInputElement>;
+
+export const createMockUser = (overrides?: Partial<User>): User => ({
+  id: '123',
+  name: 'Test User',
+  email: 'test@example.com',
+  ...overrides,
+});
+```
+
+### **3. Test Data Separation Rules**
+- **Simple utilities**: Inline test data (≤3 test cases per category)
+- **Complex utilities**: External fixture files (>3 test cases or complex objects)
+- **Reusable data**: Shared fixture files across multiple test files
+- **Dynamic data**: Generator functions for date-dependent or randomized data
+
+## 🔍 **Testing Utility Helpers**
+
+### **1. Custom Test Utilities (Create for Reusable Logic)**
+```typescript
+// In tests/utils/{domain}TestingUtils.ts
+export const isValidDateRangeOrder = (from: Date, to: Date): boolean => {
+  return from.getTime() <= to.getTime();
+};
+
+export const shouldTestAsDateInstance = (expectedValue: Date | null): boolean => {
+  return expectedValue === null;
+};
+
+export const createDateRange = (daysFromToday: number) => ({
+  from: new Date(),
+  to: addDays(new Date(), daysFromToday),
+});
+```
+
+### **2. Test Case Generators (For Dynamic Tests)**
+```typescript
+export const createDateRangeTestCases = (): TestCase[] => [
+  {
+    name: 'should convert DateRange to CustomDateRange',
+    setup: () => {
+      const today = new Date();
+      return {
+        input: { from: today, to: addDays(today, 7) },
+        expectedFrom: startOfDay(today),
+        expectedTo: endOfDay(addDays(today, 7)),
+      };
+    },
+  }
+];
+```
+
+## ✅ **Mandatory Rules to Follow**
+
+### **1. File Organization Rules**
+- ✅ **MUST**: One test file per utility file
+- ✅ **MUST**: Mirror the directory structure of source files
+- ✅ **MUST**: Use consistent naming: `{utilityName}.test.ts`
+- ✅ **MUST**: Group related tests in describe blocks
+- ✅ **MUST**: Place complex test data in fixture files
+
+### **2. Test Structure Rules**
+- ✅ **MUST**: Follow BDD categories: Sanity Tests → Error Handling → Edge Cases
+- ✅ **MUST**: Use descriptive test names that explain the expected behavior
+- ✅ **MUST**: Prefer focused tests (one logical assertion per test)
+- ✅ **MUST**: Test both positive and negative scenarios
+- ✅ **MUST**: Cover all exported functions
+
+### **3. Test Data Rules**
+- ✅ **MUST**: Extract complex test data to fixture files when >3 cases per category
+- ✅ **MUST**: Use `it.each()` for parameterized tests with >2 similar cases
+- ✅ **MUST**: Create helper functions for reusable mock objects
+- ✅ **MUST**: Keep test data close to tests (in fixtures directory)
+
+### **4. Assertion Rules**
+- ✅ **MUST**: Use specific matchers (`toBe` vs `toEqual` vs `toStrictEqual`)
+- ✅ **MUST**: Test return types and object structures completely
+- ✅ **MUST**: Verify error conditions and edge cases
+- ✅ **MUST**: Test both success and failure paths
+- ✅ **MUST**: Use appropriate matcher for data type
+
+### **5. Import Rules**
+- ✅ **MUST**: Import specific functions, not entire modules
+- ✅ **MUST**: Use `@/utils/` alias for source imports
+- ✅ **MUST**: Import Jest globals explicitly: `{ describe, expect, it, test }`
+- ✅ **MUST**: Group imports logically (source, test dependencies, fixtures)
+
+### **6. Coverage Rules**
+- ✅ **MUST**: Test all exported functions
+- ✅ **MUST**: Cover all conditional branches
+- ✅ **MUST**: Test with various data types when function accepts them
+- ✅ **MUST**: Include negative tests and error scenarios
+- ✅ **MUST**: Test edge cases and boundary conditions
+
+## 🚀 **Jest Matcher Guidelines**
+
+### **When to Use Each Matcher**
+```typescript
+// Primitives and exact equality
+expect(result).toBe('exact string');
+expect(result).toBe(123);
+expect(result).toBe(true);
+expect(result).toBe(null);
+expect(result).toBe(undefined);
+
+// Objects and arrays (structural equality)
+expect(result).toEqual({ key: 'value' });
+expect(result).toEqual(['item1', 'item2']);
+
+// Arrays with exact match (including undefined items)
+expect(result).toStrictEqual([1, 2, undefined]);
+
+// Type checking
+expect(result).toBeInstanceOf(Date);
+expect(result).toBeInstanceOf(Error);
+expect(typeof result).toBe('string');
+
+// Existence and truthiness
+expect(result).toBeDefined();
+expect(result).toBeUndefined();
+expect(result).toBeTruthy();
+expect(result).toBeFalsy();
+expect(result).toBeNull();
+
+// Numbers
+expect(result).toBeCloseTo(0.2, 5); // floating point precision
+expect(result).toBeGreaterThan(0);
+expect(result).toBeLessThanOrEqual(100);
+
+// Strings
+expect(result).toMatch(/regex/);
+expect(result).toContain('substring');
+expect(result).toHaveLength(5);
+
+// Arrays and objects
+expect(result).toContain('item');
+expect(result).toHaveProperty('key');
+expect(result).toHaveProperty('nested.key', 'value');
+
+// Functions
+expect(mockFn).toHaveBeenCalled();
+expect(mockFn).toHaveBeenCalledWith(arg1, arg2);
+expect(mockFn).toHaveBeenCalledTimes(1);
+expect(mockFn).toHaveReturnedWith(value);
+
+// Promises
+await expect(asyncFn()).resolves.toBe(value);
+await expect(asyncFn()).rejects.toThrow('error message');
+
+// Exceptions
+expect(() => fn()).toThrow();
+expect(() => fn()).toThrow('specific error message');
+expect(() => fn()).toThrow(ErrorClass);
+```
+
+## 🔄 **Async Testing Patterns**
+
+### **1. Promise-based Functions**
+```typescript
+describe('asyncUtilityFunction', () => {
+  describe('Sanity Tests', () => {
+    it('should resolve with correct data', async () => {
+      const result = await fetchUserData('123');
+      expect(result).toEqual({
+        id: '123',
+        name: expect.any(String),
+        createdAt: expect.any(Date),
+      });
+    });
+  });
+
+  describe('Error Handling', () => {
+    it('should reject with descriptive error for invalid ID', async () => {
+      await expect(fetchUserData('')).rejects.toThrow('User ID cannot be empty');
+    });
+
+    it('should handle timeout errors', async () => {
+      jest.setTimeout(1000);
+      await expect(fetchUserData('timeout')).rejects.toThrow('Request timeout');
+    });
+  });
+
+  describe('Edge Cases', () => {
+    it('should handle concurrent requests', async () => {
+      const promises = [fetchUserData('1'), fetchUserData('2'), fetchUserData('3')];
+      const results = await Promise.all(promises);
+      expect(results).toHaveLength(3);
+      results.forEach(result => {
+        expect(result).toHaveProperty('id');
+      });
+    });
+  });
+});
+```
+
+### **2. Callback-based Functions**
+```typescript
+describe('callbackUtilityFunction', () => {
+  it('should call callback with correct parameters', (done) => {
+    processDataWithCallback('input', (error, result) => {
+      expect(error).toBeNull();
+      expect(result).toBe('processed input');
+      done();
+    });
+  });
+
+  it('should call callback with error for invalid input', (done) => {
+    processDataWithCallback('', (error, result) => {
+      expect(error).toBeInstanceOf(Error);
+      expect(error.message).toBe('Input cannot be empty');
+      expect(result).toBeUndefined();
+      done();
+    });
+  });
+});
+```
+
+## ⚛️ **React-Specific Testing Patterns**
+
+### **1. Hook Testing**
+```typescript
+import { renderHook, act } from '@testing-library/react';
+
+describe('useCustomHook', () => {
+  describe('Sanity Tests', () => {
+    it('should return initial state correctly', () => {
+      const { result } = renderHook(() => useCustomHook(initialValue));
+      expect(result.current.value).toBe(initialValue);
+      expect(typeof result.current.setValue).toBe('function');
+    });
+  });
+
+  describe('State Updates', () => {
+    it('should update state when setValue is called', () => {
+      const { result } = renderHook(() => useCustomHook(0));
+      act(() => {
+        result.current.setValue(123);
+      });
+      expect(result.current.value).toBe(123);
+    });
+  });
+
+  describe('Error Handling', () => {
+    it('should handle invalid initial value', () => {
+      const { result } = renderHook(() => useCustomHook(null));
+      expect(result.current.value).toBe(defaultValue);
+    });
+  });
+});
+```
+
+### **2. Component Utility Testing**
+```typescript
+import { render, screen } from '@testing-library/react';
+
+describe('componentUtilityFunction', () => {
+  it('should generate valid React element', () => {
+    const element = createModalElement('Title', 'Content');
+    render(element);
+    
+    expect(screen.getByText('Title')).toBeInTheDocument();
+    expect(screen.getByText('Content')).toBeInTheDocument();
+  });
+
+  it('should handle JSX rendering correctly', () => {
+    const jsx = createTableRows(mockData);
+    expect(React.isValidElement(jsx)).toBe(true);
+  });
+});
+```
+
+## 🎭 **Advanced Mocking Patterns**
+
+### **1. Module Mocking**
+```typescript
+// Mock external dependencies
+jest.mock('@/lib/api', () => ({
+  fetchData: jest.fn(),
+  postData: jest.fn(),
+}));
+
+import { fetchData } from '@/lib/api';
+const mockFetchData = fetchData as jest.MockedFunction<typeof fetchData>;
+
+describe('utilityWithDependencies', () => {
+  beforeEach(() => {
+    mockFetchData.mockClear();
+  });
+
+  it('should call external API correctly', async () => {
+    mockFetchData.mockResolvedValueOnce({ status: 'success' });
+    
+    const result = await processWithAPI('input');
+    
+    expect(mockFetchData).toHaveBeenCalledWith('input');
+    expect(result.status).toBe('success');
+  });
+});
+```
+
+### **2. Time and Date Mocking**
+```typescript
+describe('dateUtilityFunction', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2024-01-15'));
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('should calculate relative dates correctly', () => {
+    const result = getRelativeDate(7);
+    expect(result).toEqual(new Date('2024-01-22'));
+  });
+
+  it('should handle timezone changes', () => {
+    const result = formatDateForTimezone('UTC');
+    expect(result).toBe('2024-01-15T00:00:00.000Z');
+  });
+});
+```
+
+### **3. Environment Variable Mocking**
+```typescript
+describe('configUtilityFunction', () => {
+  const originalEnv = process.env;
+
+  beforeEach(() => {
+    jest.resetModules();
+    process.env = { ...originalEnv };
+  });
+
+  afterEach(() => {
+    process.env = originalEnv;
+  });
+
+  it('should use environment variable when available', () => {
+    process.env.API_URL = 'https://test-api.com';
+    const result = getApiUrl();
+    expect(result).toBe('https://test-api.com');
+  });
+
+  it('should use default when environment variable missing', () => {
+    delete process.env.API_URL;
+    const result = getApiUrl();
+    expect(result).toBe(DEFAULT_API_URL);
+  });
+});
+```
+
+## 🎯 **Comprehensive Testing Checklist**
+
+### **Before Writing Tests**
+- [ ] Does the utility have >1 exported function? → Use `describe` per function
+- [ ] Are there >3 similar test cases? → Create fixtures and use `it.each()`
+- [ ] Does it handle different data types? → Test each type
+- [ ] Can it throw errors? → Add error handling tests
+- [ ] Does it have external dependencies? → Mock them
+- [ ] Is it async? → Use proper async testing patterns
+- [ ] Does it manipulate dates/time? → Mock system time
+- [ ] Does it use React hooks? → Use `renderHook`
+
+### **While Writing Tests**
+- [ ] Does each test have a clear, descriptive name?
+- [ ] Am I testing behavior, not implementation?
+- [ ] Have I covered Sanity → Error Handling → Edge Cases?
+- [ ] Are my assertions specific enough?
+- [ ] Have I tested all branches and conditions?
+- [ ] Am I using the correct Jest matcher for each data type?
+- [ ] Have I tested both sync and async paths?
+
+### **After Writing Tests**
+- [ ] Can I understand what each test does without reading implementation?
+- [ ] Would these tests catch regressions?
+- [ ] Have I tested edge cases and boundary conditions?
+- [ ] Are fixtures organized and reusable?
+- [ ] Do all tests pass consistently?
+- [ ] Have I cleaned up all mocks and timers?
+- [ ] Are my async tests properly awaited?
+
+## 📝 **Quick Reference Templates**
+
+### **Simple Utility Test Template**
+```typescript
+import { functionName } from '@/utils/utilityName';
+import { describe, expect, it } from '@jest/globals';
+
+describe('utilityName.utils', () => {
+  describe('functionName', () => {
+    describe('Sanity Tests', () => {
+      it('should handle valid input correctly', () => {
+        const result = functionName(validInput);
+        expect(result).toBe(expectedOutput);
+      });
+    });
+
+    describe('Error Handling', () => {
+      it('should handle invalid input gracefully', () => {
+        const result = functionName(invalidInput);
+        expect(result).toBe(fallbackValue);
+      });
+    });
+
+    describe('Edge Cases', () => {
+      it('should handle boundary condition', () => {
+        const result = functionName(boundaryInput);
+        expect(result).toBe(boundaryExpected);
+      });
+    });
+  });
+});
+```
+
+### **Async Utility Test Template**
+```typescript
+import { asyncFunctionName } from '@/utils/utilityName';
+import { describe, expect, it } from '@jest/globals';
+
+describe('utilityName.utils', () => {
+  describe('asyncFunctionName', () => {
+    describe('Sanity Tests', () => {
+      it('should resolve with correct data', async () => {
+        const result = await asyncFunctionName(validInput);
+        expect(result).toEqual(expectedOutput);
+      });
+    });
+
+    describe('Error Handling', () => {
+      it('should reject with descriptive error', async () => {
+        await expect(asyncFunctionName(invalidInput))
+          .rejects.toThrow('Descriptive error message');
+      });
+    });
+
+    describe('Edge Cases', () => {
+      it('should handle timeout scenarios', async () => {
+        jest.setTimeout(5000);
+        const result = await asyncFunctionName(timeoutInput);
+        expect(result).toBeDefined();
+      });
+    });
+  });
+});
+```
+
+### **Complex Utility with Fixtures Template**
+```typescript
+import { functionName } from '@/utils/utilityName';
+import { describe, expect, it } from '@jest/globals';
+import { TEST_FIXTURES } from '../fixtures/mock-utilityName';
+
+describe('utilityName.utils', () => {
+  describe('functionName', () => {
+    describe('Sanity Tests', () => {
+      it.each(TEST_FIXTURES.sanityTests)(
+        '$description',
+        ({ input, expected }) => {
+          expect(functionName(input)).toEqual(expected);
+        }
+      );
+    });
+
+    describe('Error Handling', () => {
+      it.each(TEST_FIXTURES.errorCases)(
+        '$description',
+        ({ input, expected }) => {
+          expect(functionName(input)).toBe(expected);
+        }
+      );
+    });
+
+    describe('Edge Cases', () => {
+      it.each(TEST_FIXTURES.edgeCases)(
+        '$description',
+        ({ input, expected }) => {
+          expect(functionName(input)).toEqual(expected);
+        }
+      );
+    });
+  });
+});
+```
+
+## 🚨 **Common Anti-Patterns to Avoid**
+
+### **1. Bad Test Practices**
+```typescript
+// ❌ BAD: Vague test names
+it('should work')
+it('should return something')
+it('should be valid')
+
+// ❌ BAD: Testing implementation instead of behavior
+it('should call Array.map function')
+it('should use specific algorithm')
+it('should access object.property')
+
+// ❌ BAD: Multiple unrelated assertions
+it('should do everything', () => {
+  expect(func1()).toBe(1);
+  expect(func2()).toBe(2);
+  expect(func3()).toBe(3); // Unrelated to func1 and func2
+});
+
+// ❌ BAD: Hard-to-maintain magic values
+it('should format correctly', () => {
+  expect(formatCurrency(125000)).toBe('$125.0K'); // Where did 125000 come from?
+});
+
+// ❌ BAD: Not cleaning up mocks
+describe('test suite', () => {
+  beforeEach(() => {
+    jest.fn();  // Mock never cleaned up
+  });
+  // Missing afterEach cleanup
+});
+
+// ❌ BAD: Incorrect async testing
+it('should handle async operation', () => {
+  asyncFunction(); // Not awaited, test passes regardless
+  expect(something).toBe(true);
+});
+```
+
+### **2. Good Practices to Follow**
+```typescript
+// ✅ GOOD: Clear, behavior-focused names
+it('should return USD symbol for USD currency')
+it('should format thousands with K suffix')
+it('should validate email format correctly')
+
+// ✅ GOOD: Testing behavior, not implementation
+it('should transform user input to lowercase')
+it('should return sorted list by date')
+it('should calculate percentage correctly')
+
+// ✅ GOOD: Focused, single-purpose tests
+it('should calculate percentage increase correctly', () => {
+  const result = calculatePercentageChange(120, 100);
+  expect(result.changePercent).toBe(20);
+  expect(result.trend).toBe('up');
+});
+
+// ✅ GOOD: Well-documented test data
+it('should format large currency amounts with M suffix', () => {
+  const millionAmount = 1250000;
+  const result = formatCurrency(millionAmount);
+  expect(result.formatted).toBe('$1.3M');
+});
+
+// ✅ GOOD: Proper mock cleanup
+describe('test suite', () => {
+  const originalFn = global.someFunction;
+  
+  beforeEach(() => {
+    global.someFunction = jest.fn();
+  });
+
+  afterEach(() => {
+    global.someFunction = originalFn;
+    jest.clearAllMocks();
+  });
+});
+
+// ✅ GOOD: Proper async testing
+it('should handle async operation correctly', async () => {
+  const result = await asyncFunction();
+  expect(result).toBeDefined();
+});
+```
+
+## 🔧 **Performance and Special Case Testing**
+
+### **1. Performance Testing (When Relevant)**
+```typescript
+describe('Performance Tests', () => {
+  it('should process large datasets efficiently', () => {
+    const largeDataset = new Array(10000).fill(0).map((_, i) => i);
+    const startTime = performance.now();
+    
+    const result = processLargeDataset(largeDataset);
+    
+    const endTime = performance.now();
+    const executionTime = endTime - startTime;
+    
+    expect(result).toHaveLength(10000);
+    expect(executionTime).toBeLessThan(1000); // Should complete within 1 second
+  });
+});
+```
+
+### **2. TypeScript Type Testing**
+```typescript
+describe('TypeScript Type Safety', () => {
+  it('should maintain type safety with proper generics', () => {
+    const stringResult = processTypedData<string>('test');
+    const numberResult = processTypedData<number>(123);
+    
+    expect(typeof stringResult).toBe('string');
+    expect(typeof numberResult).toBe('number');
+  });
+
+  it('should handle union types correctly', () => {
+    const result1 = processUnionType('string');
+    const result2 = processUnionType(123);
+    
+    expect(typeof result1).toBe('string');
+    expect(typeof result2).toBe('number');
+  });
+});
+```
+
+---
+
+**Remember**: These comprehensive standards ensure consistent, maintainable, and thorough test coverage. Every utility function test must follow this structure and cover all three categories: Sanity Tests, Error Handling, and Edge Cases, plus any applicable special patterns (async, React, performance, etc.).
+
+## 🧩 Component Testing Standards (for React/Next.js Components)
+
+### 1) Test File Conventions
+```text
+src/components/Foo.tsx       → tests/UT/components/Foo.test.tsx
+src/app/(route)/page.tsx     → tests/UT/components/app__route__page.test.tsx
+```
+- One test file per component.
+- Name tests after the component file. Use `.test.tsx`.
+
+### 2) Required Imports and Setup
+```typescript
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, it, expect, beforeEach } from '@jest/globals';
+import '@testing-library/jest-dom';
+```
+- Prefer `userEvent` over `fireEvent`.
+- For components needing providers (Theme, Router, QueryClient), render via a test wrapper.
+
+### 3) Providers and Wrappers
+```typescript
+const Providers = ({ children }: { children: React.ReactNode }) => (
+  <ThemeProvider theme={theme}>
+    <QueryClientProvider client={queryClient}>
+      {children}
+    </QueryClientProvider>
+  </ThemeProvider>
+);
+
+const renderWithProviders = (ui: React.ReactElement) => render(ui, { wrapper: Providers });
+```
+- Co-locate wrappers under `tests/utils/providers.tsx` if reused.
+
+### 4) Next.js Specific Mocks
+- Router: mock `next/navigation` or `next/router` depending on app router vs pages.
+```typescript
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ push: jest.fn(), replace: jest.fn(), prefetch: jest.fn() }),
+}));
+```
+- Image: use a simple pass-through mock to avoid layout warnings in tests.
+
+### 5) Test Structure (AAA with BDD headings)
+```typescript
+describe('ComponentName', () => {
+  describe('Sanity Tests', () => {
+    it('renders heading and primary action', () => {
+      renderWithProviders(<ComponentName />);
+      expect(screen.getByRole('heading', { name: /title/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /submit/i })).toBeEnabled();
+    });
+  });
+
+  describe('Interactions', () => {
+    it('submits form after valid input', async () => {
+      renderWithProviders(<ComponentName />);
+      await userEvent.type(screen.getByLabelText(/email/i), 'test@example.com');
+      await userEvent.click(screen.getByRole('button', { name: /submit/i }));
+      expect(await screen.findByText(/success/i)).toBeVisible();
+    });
+  });
+
+  describe('Error Handling', () => {
+    it('shows validation error on empty submission', async () => {
+      renderWithProviders(<ComponentName />);
+      await userEvent.click(screen.getByRole('button', { name: /submit/i }));
+      expect(await screen.findByText(/required/i)).toBeVisible();
+    });
+  });
+
+  describe('Edge Cases', () => {
+    it('renders fallback when data is empty', () => {
+      renderWithProviders(<ComponentName items={[]} />);
+      expect(screen.getByText(/no data/i)).toBeInTheDocument();
+    });
+  });
+});
+```
+
+### 6) Query Guidance (Prefer accessible queries)
+- Prefer `getByRole`/`findByRole` with `name` over test IDs.
+- Use `findBy*` for async UI (spinners, network).
+- Avoid `querySelector` or brittle selectors.
+
+### 7) Async UI Rules
+- Use `findBy*` with `await` for elements that appear after async work.
+- Use `waitFor` sparingly to assert state after effects.
+```typescript
+await waitFor(() => expect(mockFn).toHaveBeenCalled());
+```
+
+### 8) Accessibility (a11y) Expectations
+- Buttons and links must be reachable by role.
+- Inputs must have accessible names (`label`, `aria-label`).
+- Empty states should have clear, readable text.
+
+### 9) Snapshot Policy
+- Avoid broad snapshots. If used, snapshot small, stable pieces (e.g., menu items list) and pair with semantic assertions.
+
+### 10) Event and State Testing
+- Use `userEvent` for typing, clicking, tabbing.
+- Assert state through the DOM (what the user sees), not component internals.
+
+### 11) Network and Time Control
+- Mock network via module mocks or MSW; do not hit real endpoints.
+- Use fake timers when components depend on `setTimeout`/debounce.
+
+### 12) Error Boundaries and Fallbacks
+- If a component renders an error boundary, assert the fallback UI and logged error (mock console.error if needed).
+
+### 13) Minimal Example Template
+```typescript
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import '@testing-library/jest-dom';
+
+describe('MyButton', () => {
+  it('calls onClick and shows loading state', async () => {
+    const onClick = jest.fn().mockResolvedValue(undefined);
+    render(<MyButton onClick={onClick} />);
+    await userEvent.click(screen.getByRole('button', { name: /save/i }));
+
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: /saving/i })).toBeDisabled();
+
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /save/i })).toBeEnabled()
+    );
+  });
+});
+```

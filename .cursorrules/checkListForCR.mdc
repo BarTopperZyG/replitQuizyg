@@ -1,0 +1,298 @@
+---
+description: Comprehensive file-by-file checklist for code review preparation
+globs: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.scss", "**/*.css"]
+alwaysApply: true
+---
+
+# File-by-File Code Review Checklist
+
+## 🎯 **Magic Strings & Constants Detection**
+
+### ✅ **Step 1: Identify Magic Values**
+- [ ] **Hardcoded Strings**: Search for quoted strings that aren't JSX content
+- [ ] **Magic Numbers**: Find numeric values (timeouts, sizes, limits, IDs)
+- [ ] **CSS Class Names**: Hardcoded className strings
+- [ ] **API Endpoints**: Hardcoded URLs or paths
+- [ ] **Error Messages**: Hardcoded error text
+- [ ] **Configuration Values**: Hardcoded config settings
+- [ ] **Test IDs**: Hardcoded data-testid values
+- [ ] **Colors & Sizes**: Hardcoded style values
+- [ ] **Status Strings**: Hardcoded status/state values
+- [ ] **File Paths**: Hardcoded file/image paths
+
+### ✅ **Step 2: Create Constants Files**
+- [ ] **Create Constants File**: `component.constants.ts` or appropriate location
+- [ ] **Use Enums**: Convert related strings to enums
+- [ ] **Group Constants**: Organize by category (UI, API, VALIDATION, etc.)
+- [ ] **Export Types**: Export type definitions for external use
+- [ ] **Import Constants**: Replace all magic values with imported constants
+
+### ✅ **Step 3: Constants Organization**
+```typescript
+// ✅ REQUIRED PATTERN:
+export const COMPONENT_CONSTANTS = {
+  VARIANTS: {
+    primary: 'primary',
+    secondary: 'secondary',
+  } as const,
+  SIZES: {
+    small: 'small',
+    large: 'large',
+  } as const,
+  MESSAGES: {
+    loading: 'Loading...',
+    error: 'Something went wrong',
+  } as const,
+} as const;
+
+export type ComponentVariant = keyof typeof COMPONENT_CONSTANTS.VARIANTS;
+```
+
+## 📝 **Documentation Standards**
+
+### ✅ **JSDoc Requirements**
+- [ ] **Function Documentation**: Add JSDoc for all exported functions
+- [ ] **Component Documentation**: Document React components with complex behavior
+- [ ] **Interface Documentation**: Document complex interfaces and types
+- [ ] **Parameter Documentation**: Document function parameters when not obvious
+- [ ] **Return Documentation**: Document return values when not obvious
+- [ ] **Example Usage**: Add @example tags for complex components
+
+### ✅ **Documentation Quality**
+- [ ] **No Obvious Comments**: Remove comments that just restate the code
+- [ ] **Complex Logic Only**: Only document when code logic is unclear
+- [ ] **Business Logic**: Document business rules and domain-specific logic
+- [ ] **Workarounds**: Explain temporary solutions or hacks
+- [ ] **Assumptions**: Document any assumptions made in the code
+
+### ✅ **JSDoc Pattern**
+```typescript
+/**
+ * Modal component for displaying overlay content with backdrop
+ * 
+ * @param isOpen - Controls modal visibility
+ * @param onClose - Callback fired when modal should close
+ * @param children - Content to display inside modal
+ * 
+ * @example
+ * <Modal isOpen={showModal} onClose={() => setShowModal(false)}>
+ *   <p>Modal content here</p>
+ * </Modal>
+ */
+export const Modal = ({ isOpen, onClose, children }: ModalProps) => {
+```
+
+## 🔧 **Function Organization**
+
+### ✅ **Function Quality Checks**
+- [ ] **Function Length**: Max 20-30 lines per function
+- [ ] **Single Responsibility**: Each function does one thing well
+- [ ] **Pure Functions**: Prefer functions without side effects
+- [ ] **Descriptive Names**: Function names clearly describe purpose
+- [ ] **Parameter Count**: Max 3-4 parameters (use objects for more)
+- [ ] **Error Handling**: Consistent error handling patterns
+- [ ] **Return Types**: Clear return type definitions
+
+### ✅ **Utility Function Extraction**
+- [ ] **Reusable Logic**: Move shared logic to utils folders
+- [ ] **Cross-Component Usage**: Extract functions used in multiple places
+- [ ] **Business Logic**: Separate business logic from UI logic
+- [ ] **Data Transformation**: Extract data transformation functions
+- [ ] **Validation Logic**: Move validation to separate utilities
+- [ ] **API Helpers**: Extract API-related functions
+
+### ✅ **Function Organization Pattern**
+```typescript
+// ✅ GOOD: Short, focused functions
+const validateEmail = (email: string): boolean => {
+  return EMAIL_REGEX.test(email);
+};
+
+const formatUserName = (user: User): string => {
+  return `${user.firstName} ${user.lastName}`;
+};
+
+// ✅ GOOD: Extract complex logic
+const processFormData = (data: FormData): ProcessedData => {
+  return {
+    email: validateEmail(data.email) ? data.email : null,
+    name: formatUserName(data.user),
+    timestamp: Date.now(),
+  };
+};
+```
+
+## 🔍 **Code Duplication Detection**
+
+### ✅ **Duplication Analysis**
+- [ ] **Same File Duplicates**: Find repeated code blocks within file
+- [ ] **Cross-File Duplicates**: Search for similar patterns across files
+- [ ] **Component Patterns**: Identify repeated component structures
+- [ ] **Logic Patterns**: Find duplicated business logic
+- [ ] **Styling Patterns**: Identify repeated CSS patterns
+- [ ] **Validation Patterns**: Find duplicated validation logic
+
+### ✅ **Duplication Resolution**
+- [ ] **Extract Utilities**: Move shared logic to utility functions
+- [ ] **Create Shared Components**: Build reusable components
+- [ ] **Use Mixins**: Create SCSS mixins for repeated styles
+- [ ] **Create Hooks**: Extract repeated React logic to custom hooks
+- [ ] **Centralize Constants**: Move repeated values to constants files
+
+### ✅ **Duplication Prevention**
+```typescript
+// ❌ BAD: Duplicated validation
+const validateUserForm = (data) => {
+  if (!data.email || !data.email.includes('@')) return false;
+  if (!data.name || data.name.length < 2) return false;
+  return true;
+};
+
+const validateContactForm = (data) => {
+  if (!data.email || !data.email.includes('@')) return false;
+  if (!data.name || data.name.length < 2) return false;
+  return true;
+};
+
+// ✅ GOOD: Shared validation utility
+const validateRequiredFields = (data: FormData): boolean => {
+  return validateEmail(data.email) && validateName(data.name);
+};
+```
+
+## 📁 **File Organization**
+
+### ✅ **Shared Component Detection**
+- [ ] **Multi-Use Components**: Identify components used in multiple places
+- [ ] **Generic Components**: Find components that could be more generic
+- [ ] **UI Primitives**: Identify basic UI elements (buttons, inputs, etc.)
+- [ ] **Layout Components**: Find layout-related components
+- [ ] **Business Components**: Identify domain-specific components
+
+### ✅ **Shared Organization**
+- [ ] **Move to Shared**: Move reusable components to shared folders
+- [ ] **Create Categories**: Organize by ui/, forms/, layout/, features/
+- [ ] **Barrel Exports**: Create index.ts files for clean imports
+- [ ] **Clear Naming**: Use descriptive, consistent naming conventions
+- [ ] **Proper Nesting**: Organize files in logical folder structures
+
+### ✅ **File Structure Pattern**
+```
+shared/
+├── components/
+│   ├── ui/
+│   │   ├── button/
+│   │   │   ├── Button.tsx
+│   │   │   ├── Button.scss
+│   │   │   ├── button.constants.ts
+│   │   │   └── index.ts
+│   │   └── index.ts
+│   └── index.ts
+├── hooks/
+├── utils/
+└── constants/
+```
+
+## 🎨 **Import/Export Standards**
+
+### ✅ **Import Organization**
+- [ ] **Group Imports**: External, internal, relative imports
+- [ ] **Remove Unused**: Delete unused imports
+- [ ] **Named Exports**: Use named exports over default exports
+- [ ] **Barrel Imports**: Use index files for clean imports
+- [ ] **Type Imports**: Separate type imports when needed
+- [ ] **Consistent Paths**: Use consistent import paths
+
+### ✅ **Import Pattern**
+```typescript
+// ✅ CORRECT: Organized imports
+// External libraries
+import { useState, useCallback } from 'react';
+import { z } from 'zod';
+
+// Internal modules
+import { Button } from '@/components/ui';
+import { validateEmail } from '@/utils/validation';
+
+// Relative imports
+import { COMPONENT_CONSTANTS } from './component.constants';
+import type { ComponentProps } from './types';
+```
+
+## 🧪 **Quality Checks**
+
+### ✅ **TypeScript Standards**
+- [ ] **Proper Typing**: All functions and variables properly typed
+- [ ] **No Any Types**: Avoid `any`, use specific types
+- [ ] **Interface Usage**: Use interfaces for object shapes
+- [ ] **Generic Types**: Use generics where appropriate
+- [ ] **Type Exports**: Export types for external use
+- [ ] **Strict Mode**: Enable strict TypeScript settings
+
+### ✅ **React Standards**
+- [ ] **Props Interface**: Clear props interfaces with proper typing
+- [ ] **Component Size**: Keep components focused and small
+- [ ] **State Management**: Proper local state vs props usage
+- [ ] **Event Handlers**: Consistent event handler patterns
+- [ ] **Accessibility**: ARIA labels and semantic HTML
+- [ ] **Performance**: Proper memoization where needed
+
+### ✅ **SCSS Standards**
+- [ ] **BEM Methodology**: Use consistent BEM naming
+- [ ] **Variable Usage**: Use SCSS variables instead of hardcoded values
+- [ ] **Mixin Usage**: Use mixins for repeated patterns
+- [ ] **Responsive Design**: Include proper breakpoints
+- [ ] **No Inline Styles**: Avoid inline styles in components
+- [ ] **Semantic Classes**: Use semantic class names
+
+## 🚀 **Final Verification**
+
+### ✅ **Build & Test**
+- [ ] **TypeScript Compilation**: No TypeScript errors
+- [ ] **Linting**: ESLint passes with no errors
+- [ ] **Tests Pass**: All existing tests still pass
+- [ ] **Build Success**: Application builds successfully
+- [ ] **No Console Errors**: No runtime console errors
+- [ ] **Import Resolution**: All imports resolve correctly
+
+### ✅ **Performance Check**
+- [ ] **Bundle Size**: No significant bundle size increase
+- [ ] **Render Performance**: No unnecessary re-renders
+- [ ] **Memory Usage**: No memory leaks introduced
+- [ ] **Loading Performance**: No performance degradation
+
+### ✅ **Code Review Readiness**
+- [ ] **Consistent Patterns**: All files follow same patterns
+- [ ] **Clean Git History**: Meaningful commit messages
+- [ ] **Documentation Updated**: README/docs updated if needed
+- [ ] **Breaking Changes**: Document any breaking changes
+- [ ] **Migration Guide**: Provide migration guide if needed
+
+## 🎯 **Per-File Execution Steps**
+
+### **For Each File:**
+
+1. **Open File** → Run through Magic Strings checklist
+2. **Extract Constants** → Create/update constants files
+3. **Review Functions** → Check length, responsibility, organization
+4. **Add Documentation** → JSDoc where needed, remove obvious comments
+5. **Check Duplicates** → Search for similar patterns in other files
+6. **Organize Imports** → Clean up and organize import statements
+7. **Verify Types** → Ensure proper TypeScript typing
+8. **Test Changes** → Run linter, tests, and build
+9. **Mark Complete** → Check off all items for this file
+10. **Move to Next** → Repeat for next file
+
+## 📋 **Folder Processing Order**
+
+### **Recommended Processing Sequence:**
+1. **constants/** - Establish foundation constants
+2. **utils/** - Create reusable utility functions  
+3. **shared/components/** - Build shared component library
+4. **core/components/** - Clean up main components
+5. **fields/** - Clean up field-specific components
+6. **layout/** - Clean up layout components
+7. **theme/** - Clean up theme-related code
+8. **tests/** - Update tests to match new structure
+
+This checklist ensures systematic, thorough code review preparation with consistent quality standards across all files.

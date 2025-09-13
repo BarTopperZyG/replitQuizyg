@@ -1,0 +1,107 @@
+.inputPreviewContainer {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+}
+
+.inputPreview {
+    width: 100%;
+    height: 100%;
+
+    // Minimal input styling for clean preview
+    border: 1px solid #e0e0e0;
+    border-radius: 3px;
+    padding: 4px 8px;
+    background: transparent;
+
+    // Typography (will be overridden by custom styles)
+    color: #333;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+
+    // Remove default input styling
+    outline: none;
+    appearance: none;
+
+    // Placeholder styling
+    &::placeholder {
+        color: #999;
+        opacity: 0.6;
+        font-style: normal;
+    }
+
+    // Pure preview mode - no interaction hints
+    &:disabled {
+        background: transparent;
+        cursor: default;
+        opacity: 1;
+        border-color: #e0e0e0;
+    }
+
+    // Remove editor interaction hints - pure preview mode
+    pointer-events: none;
+
+    // Enable interaction in preview mode
+    &:not(:disabled) {
+        pointer-events: auto;
+
+        &:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+        }
+    }
+}
+
+// Validation styles
+.inputPreviewContainer {
+    position: relative;
+
+    &.validation-success {
+        .inputPreview {
+            border-color: #10b981;
+
+            &:focus {
+                border-color: #10b981;
+                box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+            }
+        }
+    }
+
+    &.validation-error {
+        .inputPreview {
+            border-color: #ef4444;
+
+            &:focus {
+                border-color: #ef4444;
+                box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+            }
+        }
+    }
+}
+
+// Error messages
+.errorMessages {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    margin-top: 4px;
+}
+
+.errorMessage {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: #dc2626;
+    margin-bottom: 2px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}

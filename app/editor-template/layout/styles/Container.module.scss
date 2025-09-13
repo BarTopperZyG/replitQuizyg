@@ -1,0 +1,219 @@
+:root {
+    --container-bg-color: var(--theme-background-color, #ffffff);
+    --container-border-color: var(--theme-secondary-color, #e1e5e9);
+    --container-border-radius: var(--theme-border-radius, 8px);
+    --container-border-width: 2px;
+    --container-selected-border-width: 3px;
+    --container-accent-color: var(--theme-primary-color, #007acc);
+    --container-accent-rgba: rgba(0, 122, 204, 0.2);
+    --container-shadow-light: var(--theme-shadow, 0 2px 4px rgba(0, 0, 0, 0.1));
+    --container-shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --container-hover-transform: translateY(-1px);
+    --resize-handle-bg: #007acc;
+    --resize-handle-bg-hover: #005a9e;
+    --resize-handle-bg-active: #004080;
+    --resize-handle-border: 2px solid #ffffff;
+    --resize-handle-radius: 3px;
+    --resize-handle-shadow: 0 2px 6px rgba(0, 122, 204, 0.3);
+    --resize-handle-shadow-hover: 0 3px 8px rgba(0, 122, 204, 0.4);
+    --resize-handle-z-index: 10;
+    --resize-handle-size-corner: 10px;
+    --resize-handle-size-edge-large: 10px;
+    --resize-handle-size-edge-small: 6px;
+    --resize-handle-offset: -5px;
+    --opacity-hidden: 0;
+    --opacity-selected: 0.7;
+    --opacity-hover: 0.9;
+    --opacity-full: 1;
+    --opacity-dragging: 0.8;
+    --transform-scale-hover: 1.15;
+    --transform-scale-active: 1.1;
+    --transform-scale-resizing: 1.2;
+    --transform-scale-dragging: 1.02;
+    --transition-duration-fast: 0.15s;
+    --transition-duration-medium: 0.2s;
+    --transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.container {
+    background-color: var(--container-bg-color);
+    border: var(--container-border-width) solid var(--container-border-color);
+    border-radius: var(--container-border-radius);
+    cursor: grab;
+    transition: all var(--transition-duration-fast) var(--transition-timing);
+    box-shadow: var(--container-shadow-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    /* Remove container background and styling in preview mode */
+    &.previewMode {
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        cursor: default;
+
+        &:hover {
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            transform: none;
+        }
+    }
+
+    &:hover {
+        border-color: var(--container-accent-color);
+        box-shadow: var(--container-shadow-medium);
+        transform: var(--container-hover-transform);
+    }
+
+    &.selected {
+        border-color: var(--container-accent-color);
+        border-width: var(--container-selected-border-width);
+        box-shadow: var(--container-selected-shadow, 0 0 0 2px var(--container-accent-rgba));
+
+        &:hover {
+            transform: none;
+        }
+    }
+}
+
+.label {
+    font-family: var(--theme-font-family, system-ui, -apple-system, sans-serif);
+    font-size: var(--label-font-size, 12px);
+    font-weight: var(--theme-font-weight, 500);
+    color: var(--theme-text-color, #666);
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+}
+
+.resizing {
+    user-select: none;
+    transition: none !important;
+
+    .resizeHandle {
+        opacity: var(--opacity-full);
+        transform: scale(var(--transform-scale-resizing));
+    }
+}
+
+.dragging {
+    user-select: none;
+    cursor: grabbing !important;
+    opacity: var(--opacity-dragging);
+    transform: scale(var(--transform-scale-dragging));
+    transition: none !important;
+    box-shadow: 0 8px 16px rgba(0, 122, 204, 0.3);
+
+    &:hover {
+        transform: scale(var(--transform-scale-dragging));
+    }
+
+    .resizeHandle {
+        opacity: var(--opacity-hidden) !important;
+        pointer-events: none;
+    }
+}
+
+.resizeHandle {
+    position: absolute;
+    background-color: var(--resize-handle-bg);
+    border: var(--resize-handle-border);
+    border-radius: var(--resize-handle-radius);
+    opacity: var(--opacity-hidden);
+    transition: all var(--transition-duration-medium) var(--transition-timing);
+    box-shadow: var(--resize-handle-shadow);
+    z-index: var(--resize-handle-z-index);
+
+    .container.selected & {
+        opacity: var(--opacity-selected);
+    }
+
+    .container:hover & {
+        opacity: var(--opacity-hover);
+    }
+
+    &:hover {
+        opacity: var(--opacity-full) !important;
+        background-color: var(--resize-handle-bg-hover);
+        transform: scale(var(--transform-scale-hover));
+        box-shadow: var(--resize-handle-shadow-hover);
+    }
+
+    &:active {
+        transform: scale(var(--transform-scale-active));
+        background-color: var(--resize-handle-bg-active);
+    }
+}
+
+// Corner handles (better touch targets)
+.handle-nw {
+    top: var(--resize-handle-offset);
+    left: var(--resize-handle-offset);
+    width: var(--resize-handle-size-corner);
+    height: var(--resize-handle-size-corner);
+    cursor: nw-resize;
+}
+
+.handle-ne {
+    top: var(--resize-handle-offset);
+    right: var(--resize-handle-offset);
+    width: var(--resize-handle-size-corner);
+    height: var(--resize-handle-size-corner);
+    cursor: ne-resize;
+}
+
+.handle-sw {
+    bottom: var(--resize-handle-offset);
+    left: var(--resize-handle-offset);
+    width: var(--resize-handle-size-corner);
+    height: var(--resize-handle-size-corner);
+    cursor: sw-resize;
+}
+
+.handle-se {
+    bottom: var(--resize-handle-offset);
+    right: var(--resize-handle-offset);
+    width: var(--resize-handle-size-corner);
+    height: var(--resize-handle-size-corner);
+    cursor: se-resize;
+}
+
+// Edge handles (better visibility)
+.handle-n {
+    top: var(--resize-handle-offset);
+    left: var(--handle-center-position, 50%);
+    transform: translateX(var(--handle-center-offset, -50%));
+    width: var(--resize-handle-size-edge-large);
+    height: var(--resize-handle-size-edge-small);
+    cursor: n-resize;
+}
+
+.handle-s {
+    bottom: var(--resize-handle-offset);
+    left: var(--handle-center-position, 50%);
+    transform: translateX(var(--handle-center-offset, -50%));
+    width: var(--resize-handle-size-edge-large);
+    height: var(--resize-handle-size-edge-small);
+    cursor: s-resize;
+}
+
+.handle-e {
+    right: var(--resize-handle-offset);
+    top: var(--handle-center-position, 50%);
+    transform: translateY(var(--handle-center-offset, -50%));
+    width: var(--resize-handle-size-edge-small);
+    height: var(--resize-handle-size-edge-large);
+    cursor: e-resize;
+}
+
+.handle-w {
+    left: var(--resize-handle-offset);
+    top: var(--handle-center-position, 50%);
+    transform: translateY(var(--handle-center-offset, -50%));
+    width: var(--resize-handle-size-edge-small);
+    height: var(--resize-handle-size-edge-large);
+    cursor: w-resize;
+}

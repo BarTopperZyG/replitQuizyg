@@ -1,0 +1,333 @@
+.droppableContainer {
+    position: relative;
+    min-height: 100px;
+    border: 2px dashed transparent;
+    border-radius: 4px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+
+    &.dragOver {
+        border-color: #007ace;
+        background-color: rgba(0, 122, 206, 0.1);
+    }
+}
+
+.dragOverContainer {
+    border: 2px dashed #007ace !important;
+    background-color: rgba(0, 122, 206, 0.1) !important;
+}
+
+.assignedFields {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #e1e3e5;
+    border-radius: 4px;
+    padding: 8px;
+    min-width: 150px;
+    max-width: 200px;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.assignedField {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    background: #f6f6f7;
+    border-radius: 3px;
+    margin-bottom: 4px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.removeButton {
+    background: none;
+    border: none;
+    color: #bf0711;
+    cursor: pointer;
+    font-size: clamp(12px, 3vw, 14px);
+    font-weight: bold;
+    padding: clamp(1px, 0.5vw, 2px);
+    width: clamp(16px, 4vw, 18px);
+    height: clamp(16px, 4vw, 18px);
+    min-width: 16px;
+    min-height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
+
+    &:hover {
+        background-color: rgba(191, 7, 17, 0.1);
+    }
+}
+
+.dropZoneIndicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 122, 206, 0.9);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 20;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.assignedFieldInside {
+    position: absolute;
+    bottom: 4px;
+    left: 4px;
+    right: 4px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #e1e3e5;
+    border-radius: 4px;
+    padding: clamp(4px, 2vw, 8px);
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(4px, 1vw, 8px);
+    min-height: 0;
+    max-height: calc(100% - 8px);
+    overflow: hidden;
+}
+
+.fieldDisplay {
+    flex: 1;
+    font-size: clamp(10px, 2.5vw, 12px);
+    line-height: 1.3;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    max-height: 100%;
+    overflow-y: auto;
+    min-width: 0;
+    /* Ensures flex item can shrink below content size */
+
+    /* Text truncation for very small containers */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dropZoneIndicatorInside {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 122, 206, 0.9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 25;
+    text-align: center;
+    font-size: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Add draggable field styles */
+.draggableField {
+    transition: opacity 0.2s ease;
+    border: 1px solid #e1e3e5;
+    border-radius: 4px;
+    padding: 8px;
+    background: white;
+
+    &:hover {
+        border-color: #007ace;
+        cursor: grab;
+    }
+
+    &:active {
+        cursor: grabbing;
+    }
+}
+
+/* Responsive adjustments for very small containers */
+@container (max-width: 150px) {
+    .assignedFieldInside {
+        padding: 4px;
+        gap: 4px;
+        font-size: 10px;
+    }
+
+    .fieldDisplay {
+        font-size: 10px;
+        line-height: 1.2;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    .removeButton {
+        width: 16px;
+        height: 16px;
+        font-size: 12px;
+    }
+}
+
+@container (max-height: 60px) {
+    .assignedFieldInside {
+        padding: 2px 4px;
+
+        .fieldDisplay {
+            font-size: 10px;
+            line-height: 1.1;
+            -webkit-line-clamp: 1;
+            line-clamp: 1;
+        }
+
+        .removeButton {
+            width: 14px;
+            height: 14px;
+            font-size: 10px;
+        }
+    }
+}
+
+/* JavaScript-based responsive classes */
+.assignedFieldInside.extraSmall {
+    padding: 2px 4px;
+    gap: 2px;
+
+    .fieldDisplay {
+        font-size: 9px;
+        line-height: 1.1;
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+    }
+
+    .removeButton {
+        width: 12px;
+        height: 12px;
+        font-size: 9px;
+        min-width: 12px;
+        min-height: 12px;
+    }
+}
+
+.assignedFieldInside.small {
+    padding: 4px;
+    gap: 4px;
+
+    .fieldDisplay {
+        font-size: 10px;
+        line-height: 1.2;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    .removeButton {
+        width: 14px;
+        height: 14px;
+        font-size: 11px;
+        min-width: 14px;
+        min-height: 14px;
+    }
+}
+
+/* Normal size uses default styles */
+
+.buttonPreviewContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+    padding: 4px;
+    box-sizing: border-box;
+}
+
+.componentPreviewContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+    padding: 4px;
+    box-sizing: border-box;
+
+    .removeButton {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid #e1e3e5;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #bf0711;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: bold;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        pointer-events: auto;
+
+        &:hover {
+            background: rgba(191, 7, 17, 0.1);
+            border-color: #bf0711;
+            transform: scale(1.1);
+        }
+    }
+}
+
+/* Preview content wrapper - maintains full size */
+.previewContent {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* In edit mode, disable pointer events on preview content to allow container dragging */
+.editModeActive {
+    .previewContent {
+        pointer-events: none;
+        user-select: none;
+
+        /* Disable interactions on all child elements without affecting their natural sizing */
+        * {
+            pointer-events: none !important;
+            user-select: none !important;
+        }
+    }
+}
+
+/* In preview mode, enable all interactions */
+.previewModeActive {
+    .previewContent {
+        pointer-events: auto;
+
+        * {
+            pointer-events: auto;
+        }
+    }
+}

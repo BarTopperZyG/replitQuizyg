@@ -1,0 +1,122 @@
+/**
+ * Dashboard styles - SCSS styles for dashboard components
+ * Extracted from inline styles to improve maintainability
+ */
+
+// Dashboard layout styles
+.dashboard {
+    &__layout {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-size-default);
+    }
+}
+
+// FileUploader component styles
+.file-upload-area {
+    &__drop-zone {
+        border: 2px dashed var(--border-color-default);
+        border-radius: var(--border-radius-default);
+        padding: var(--padding-upload-area);
+        text-align: center;
+        background-color: white;
+        min-height: var(--upload-area-height);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease;
+
+        &--drag-over {
+            background-color: var(--background-color-drag-over);
+            border-color: var(--border-color-hover);
+        }
+
+        &--loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    }
+
+    &__input {
+        display: none;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--gap-size-default);
+    }
+
+    &__prompt,
+    &__button-container {
+        margin-top: var(--gap-size-default);
+    }
+
+    &__file-info {
+        margin-top: var(--gap-size-small);
+    }
+}
+
+// JsonPreview component styles
+.json-preview {
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__file-info {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-size-small);
+    }
+
+    &__metadata {
+        display: flex;
+        gap: var(--gap-size-metadata);
+        align-items: center;
+    }
+
+    &__content-section {
+        margin-top: var(--gap-size-default);
+    }
+
+    &__content-container {
+        margin-top: var(--gap-size-small);
+        background-color: var(--background-color-preview);
+        border: 1px solid var(--border-color-preview);
+        border-radius: var(--border-radius-small);
+        padding: var(--padding-preview);
+        max-height: var(--preview-max-height);
+        overflow: auto;
+        font-family: Monaco, Consolas, "Lucida Console", monospace;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    &__code {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+}
+
+// CSS Custom Properties for constants
+:root {
+    --upload-area-height: 200px;
+    --preview-max-height: 400px;
+    --gap-size-default: 16px;
+    --gap-size-small: 8px;
+    --gap-size-metadata: 12px;
+    --padding-upload-area: 40px;
+    --padding-preview: 16px;
+    --border-radius-default: 8px;
+    --border-radius-small: 4px;
+    --border-color-default: #ccc;
+    --border-color-hover: #999;
+    --background-color-drag-over: #f5f5f5;
+    --background-color-preview: #f6f6f7;
+    --border-color-preview: #e1e3e5;
+}

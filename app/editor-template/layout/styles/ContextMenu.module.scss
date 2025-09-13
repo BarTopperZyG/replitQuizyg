@@ -1,0 +1,44 @@
+/**
+ * Context Menu Styles
+ * 
+ * Styles for the container context menu that appears on right-click
+ */
+
+.contextMenu {
+  /* Ensure the menu appears above all other elements */
+  z-index: 9999;
+  
+  /* Add subtle shadow for better visibility */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  
+  /* Ensure the menu doesn't interfere with pointer events when hidden */
+  pointer-events: auto;
+  
+  /* Smooth appearance animation */
+  animation: fadeIn 0.15s ease-out;
+  
+  /* Prevent text selection */
+  user-select: none;
+  
+  /* Minimum width to ensure buttons look good */
+  min-width: 160px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Ensure menu stays within viewport bounds */
+@media (max-width: 768px) {
+  .contextMenu {
+    /* On mobile devices, ensure menu doesn't go off-screen */
+    max-width: calc(100vw - 20px);
+  }
+}

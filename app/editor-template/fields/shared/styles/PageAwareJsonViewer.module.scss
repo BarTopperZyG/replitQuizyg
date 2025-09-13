@@ -1,0 +1,305 @@
+/**
+ * Page-aware JSON viewer styles - Collapsible interface
+ * Used by PageAwareJsonViewer component for multi-question JSON handling
+ */
+
+.pageAwareJsonViewer {
+    width: 100%;
+    padding: var(--sidebar-padding, 16px);
+}
+
+.screenGroupViewer {
+    width: 100%;
+    padding: var(--sidebar-padding, 16px);
+}
+
+.regularJsonViewer {
+    width: 100%;
+    padding: var(--sidebar-padding, 16px);
+}
+
+/* Global Fields Section */
+.globalFields {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--p-border, #e1e3e5);
+
+    h4 {
+        margin: 0 0 12px 0;
+        color: var(--p-text, #202223);
+        font-size: 14px;
+        font-weight: 600;
+    }
+}
+
+/* Current Screen Fields Section */
+.currentScreenFields {
+    margin-bottom: 20px;
+
+    h4 {
+        margin: 0 0 8px 0;
+        color: var(--p-text, #202223);
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    p {
+        margin: 0 0 12px 0;
+        color: var(--p-text-subdued, #6d7175);
+        font-size: 12px;
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    }
+}
+
+/* Screen Group Header with Controls */
+.screenGroupHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--p-border, #e1e3e5);
+
+    h4 {
+        margin: 0;
+        color: var(--p-text, #202223);
+        font-size: 14px;
+        font-weight: 600;
+    }
+}
+
+.screenControls {
+    display: flex;
+    gap: 8px;
+}
+
+/* Screen List */
+.screensList {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Individual Collapsible Screen */
+.collapsibleScreen {
+    border: 1px solid var(--p-border, #e1e3e5);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: var(--p-border-hovered, #c9cccf);
+    }
+}
+
+.screenHeader {
+    width: 100%;
+    background: var(--p-surface, #ffffff);
+    border: none;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background: var(--p-surface-hovered, #f1f2f3);
+    }
+
+    &:focus {
+        outline: 2px solid var(--p-focused, #2c6ecb);
+        outline-offset: -2px;
+    }
+}
+
+.screenHeaderContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h4 {
+        margin: 0;
+        color: var(--p-text, #202223);
+        font-size: 14px;
+        font-weight: 500;
+    }
+}
+
+.screenContent {
+    padding: 0 16px 12px 16px;
+    background: var(--p-surface, #ffffff);
+    border-top: 1px solid var(--p-border, #e1e3e5);
+
+    /* Style for draggable fields within screens */
+    >* {
+        margin-bottom: 8px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+/* Legacy styles for backward compatibility */
+.questionsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--p-border, #e1e3e5);
+
+    h4 {
+        margin: 0;
+        color: var(--p-text, #202223);
+        font-size: 14px;
+        font-weight: 600;
+    }
+}
+
+.questionControls {
+    display: flex;
+    gap: 8px;
+}
+
+.questionsList {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.collapsibleQuestion {
+    border: 1px solid var(--p-border, #e1e3e5);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: var(--p-border-hovered, #c9cccf);
+    }
+}
+
+.questionHeader {
+    width: 100%;
+    background: var(--p-surface, #ffffff);
+    border: none;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background: var(--p-surface-hovered, #f1f2f3);
+    }
+
+    &:focus {
+        outline: 2px solid var(--p-focused, #2c6ecb);
+        outline-offset: -2px;
+    }
+}
+
+.questionHeaderContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h4 {
+        margin: 0;
+        color: var(--p-text, #202223);
+        font-size: 14px;
+        font-weight: 500;
+    }
+}
+
+.expandIcon {
+    color: var(--p-text-subdued, #6d7175);
+    font-size: 12px;
+    transition: transform 0.2s ease;
+    transform: rotate(-90deg);
+
+    &.expanded {
+        transform: rotate(0deg);
+    }
+}
+
+.questionContent {
+    padding: 0 16px 12px 16px;
+    background: var(--p-surface, #ffffff);
+    border-top: 1px solid var(--p-border, #e1e3e5);
+
+    /* Style for draggable fields within questions */
+    >* {
+        margin-bottom: 8px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .questionsHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .questionControls {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .questionHeader {
+        padding: 10px 12px;
+    }
+
+    .questionContent {
+        padding: 0 12px 10px 12px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .globalFields {
+        border-color: var(--p-border-dark, #333333);
+
+        h4 {
+            color: var(--p-text-dark, #ffffff);
+        }
+    }
+
+    .questionsHeader {
+        border-color: var(--p-border-dark, #333333);
+
+        h4 {
+            color: var(--p-text-dark, #ffffff);
+        }
+    }
+
+    .collapsibleQuestion {
+        border-color: var(--p-border-dark, #333333);
+
+        &:hover {
+            border-color: var(--p-border-hovered-dark, #555555);
+        }
+    }
+
+    .questionHeader {
+        background: var(--p-surface-dark, #1a1a1a);
+
+        &:hover {
+            background: var(--p-surface-hovered-dark, #2a2a2a);
+        }
+    }
+
+    .questionHeaderContent h4 {
+        color: var(--p-text-dark, #ffffff);
+    }
+
+    .expandIcon {
+        color: var(--p-text-subdued-dark, #999999);
+    }
+
+    .questionContent {
+        background: var(--p-surface-dark, #1a1a1a);
+        border-color: var(--p-border-dark, #333333);
+    }
+}

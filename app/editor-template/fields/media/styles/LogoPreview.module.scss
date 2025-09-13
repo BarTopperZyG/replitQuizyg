@@ -1,0 +1,181 @@
+// Logo Preview Styles
+.logoPreview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    box-sizing: border-box;
+    background: transparent;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: #f9fafb;
+}
+
+.video {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: #000;
+}
+
+.placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #9ca3af;
+    text-align: center;
+    padding: 8px;
+    box-sizing: border-box;
+    background: #f9fafb;
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+    gap: 4px;
+}
+
+.placeholderIcon {
+    font-size: 2em;
+    line-height: 1;
+    opacity: 0.6;
+}
+
+.placeholderText {
+    font-size: 0.75em;
+    font-weight: 500;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.placeholderUrl {
+    font-size: 0.65em;
+    color: #9ca3af;
+    font-family: monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    padding: 2px 4px;
+    background: #f3f4f6;
+    border-radius: 3px;
+}
+
+// Responsive adjustments for small containers
+@media (max-width: 80px) {
+    .placeholderIcon {
+        font-size: 1.5em;
+    }
+
+    .placeholderText {
+        font-size: 0.65em;
+    }
+
+    .placeholderUrl {
+        display: none; // Hide URL in very small containers
+    }
+}
+
+@media (max-height: 50px) {
+    .placeholder {
+        gap: 2px;
+        padding: 4px;
+    }
+
+    .placeholderIcon {
+        font-size: 1.2em;
+    }
+
+    .placeholderText {
+        font-size: 0.65em;
+    }
+
+    .placeholderUrl {
+        font-size: 0.6em;
+    }
+}
+
+// Container size-based adjustments
+.logoPreview[data-container-size="extraSmall"] {
+    .placeholderIcon {
+        font-size: 1em;
+    }
+
+    .placeholderText {
+        font-size: 0.6em;
+    }
+
+    .placeholderUrl {
+        display: none;
+    }
+}
+
+.logoPreview[data-container-size="small"] {
+    .placeholderIcon {
+        font-size: 1.5em;
+    }
+
+    .placeholderText {
+        font-size: 0.7em;
+    }
+
+    .placeholderUrl {
+        font-size: 0.6em;
+    }
+}
+
+// Ensure videos and images maintain aspect ratio in different container shapes
+.image,
+.video {
+
+    // For tall containers
+    @media (min-aspect-ratio: 1/2) {
+        width: 100%;
+        height: auto;
+    }
+
+    // For wide containers
+    @media (max-aspect-ratio: 2/1) {
+        width: auto;
+        height: 100%;
+    }
+}
+
+// Loading state (optional enhancement)
+.image[src=""],
+.video[src=""] {
+    opacity: 0.5;
+    background: #f3f4f6;
+}
+
+// Error state styling
+.image:broken,
+.video:broken {
+    opacity: 0.3;
+    filter: grayscale(100%);
+}

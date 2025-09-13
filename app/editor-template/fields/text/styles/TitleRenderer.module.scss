@@ -1,0 +1,51 @@
+.titlePreview {
+    // Pure title text container - no visual styling
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    
+    // Text content styling - custom styles will override these defaults
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    line-height: 1.1;
+    
+    // Pure floating text - no container styling
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    
+    // Enhanced typography defaults for titles (will be overridden by custom styles)
+    color: #1a1a1a;
+    font-weight: 700; // Bold for titles
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    letter-spacing: -0.02em; // Slightly tighter letter spacing for titles
+    
+    // Handle overflow gracefully while preserving alignment
+    overflow: hidden;
+    
+    // Remove editor interaction hints - pure preview mode
+    pointer-events: none;
+}
+
+.emptyTitlePreview {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: #999;
+    font-style: italic;
+    font-weight: 500;
+    pointer-events: none;
+    
+    .emptyText {
+        font-size: 14px;
+        opacity: 0.7;
+    }
+}
